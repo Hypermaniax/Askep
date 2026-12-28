@@ -1,0 +1,91 @@
+const DEFAULT_API_BASE_URL = 'http://localhost:8080/api/v1'
+
+export type ApiErrorDetail = {
+  field: string
+  message: string
+}
+
+type ErrorEnvelope = {
+  error?: {
+    code?: string
+    message?: string
+    details?: ApiErrorDetail[] | null
+  }
+}
+
+export class ApiError extends Error {
+  readonly status: number
+  readonly code: string
+  readonly details: ApiErrorDetail[] | null
+
+  constructor(
+    status: number,
+    code: string,
+    message: string,
+    details: ApiErrorDetail[] | null = null,
+  ) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.code = code
+    this.details = details
+  }
+}
+
+function getBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_BASE_URL as string | undefined
+  return (configured?.trim() || DEFAULT_API_BASE_URL).replace(/\/$/, '')
+}
+
+async function readPayload(response: Response): Promise<unknown> {
+  const text = await response.text()
+  if (!text) {
+    return null
+  }
+  try {
+    return JSON.parse(text) as unknown
+  } catch {
+    return null
+  }
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers)
+  headers.set('Accept', 'application/json')
+
+  if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json')
+  }
+
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  const response = await fetch(`${getBaseUrl()}${normalizedPath}`, {
+    ...init,
+    credentials: 'include',
+    headers,
+  })
+  const payload = await readPayload(response)
+
+  if (!response.ok) {
+    const envelope = payload as ErrorEnvelope | null
+    const error = envelope?.error
+    const details = Array.isArray(error?.details) ? error.details : null
+    throw new ApiError(
+      response.status,
+      error?.code ?? 'HTTP_ERROR',
+      error?.message ?? `Permintaan gagal (${response.status})`,
+      details,
+    )
+  }
+
+  if (response.status === 204) {
+    return undefined as T
+  }
+  return payload as T
+}
+
+export const apiClient = {
+  get<T>(path: string, init?: RequestInit): Promise<T> {
+    return apiRequest<T>(path, { ...init, method: 'GET' })
+  },
+  request: apiRequest,
+}

@@ -1,0 +1,21 @@
+# Env (secret lokal) — backend/.env dan frontend/.env
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Go
+backend/bin/
+backend/coverage.out
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Upload / data lokal
+data/
+
+# Log
+*.log

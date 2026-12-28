@@ -1,0 +1,60 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import { ApiError, apiRequest } from './api-client'
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+describe('apiRequest', () => {
+  it('mengembalikan payload sukses', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ status: 'ok' }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await apiRequest<{ status: string }>('/healthz')
+
+    expect(result).toEqual({ status: 'ok' })
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:8080/api/v1/healthz',
+      expect.objectContaining({ credentials: 'include' }),
+    )
+  })
+
+  it('melempar ApiError dengan envelope validasi 422', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(
+        {
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Data tidak valid',
+            details: [{ field: 'email', message: 'Email wajib diisi' }],
+          },
+        },
+        422,
+      ),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const error = await apiRequest('/contoh').catch((caught: unknown) => caught)
+
+    expect(error).toBeInstanceOf(ApiError)
+    if (error instanceof ApiError) {
+      expect(error.status).toBe(422)
+      expect(error.code).toBe('VALIDATION_ERROR')
+      expect(error.details).toEqual([{ field: 'email', message: 'Email wajib diisi' }])
+    }
+  })
+
+  it('mengembalikan undefined untuk respons 204', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })))
+
+    await expect(apiRequest('/contoh', { method: 'DELETE' })).resolves.toBeUndefined()
+  })
+})
