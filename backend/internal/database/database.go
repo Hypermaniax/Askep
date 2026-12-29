@@ -10,9 +10,12 @@ import (
 	"askep/backend/internal/modules/auth"
 	"askep/backend/internal/modules/inventaris"
 	"askep/backend/internal/modules/kamar"
+	"askep/backend/internal/modules/kegiatan"
 	"askep/backend/internal/modules/keuangan"
 	"askep/backend/internal/modules/pendaftaran"
+	"askep/backend/internal/modules/pengumuman"
 	"askep/backend/internal/modules/rbac"
+	"askep/backend/internal/modules/tamu"
 	"askep/backend/internal/modules/warga"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -57,6 +60,10 @@ func Migrate(ctx context.Context, db *gorm.DB) error {
 		&inventaris.Inventaris{},
 		&warga.Penghuni{},
 		&warga.MutasiKamar{},
+		&kegiatan.Kegiatan{},
+		&kegiatan.AbsensiKegiatan{},
+		&tamu.Tamu{},
+		&pengumuman.Pengumuman{},
 		&keuangan.Tagihan{},
 		&keuangan.Pembayaran{},
 		&pendaftaran.Pendaftaran{},

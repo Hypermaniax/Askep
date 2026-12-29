@@ -75,9 +75,9 @@ npm run build
 ## Status
 
 - Blueprint: **Final** (ditetapkan user 2026-12-29)
-- Task aktif: **Task 03e-BE — Inventaris & Fasilitas** (implementasi selesai, menunggu audit)
+- Task aktif: **Task 03h-BE — Pengumuman & Dashboard** (implementasi selesai, menunggu audit)
 - Keputusan user (2026-12-29): seluruh task BE diselesaikan lebih dulu sebelum kembali ke FE; **Task 02-FE** ditunda sampai seluruh BE selesai
-- Task berikutnya: audit-03e-be lalu Task 03f-BE — Absensi Kegiatan
+- Task berikutnya: audit-03h-be lalu Task 03i-BE — Laporan & Ekspor
 
 ## Aturan kontribusi
 

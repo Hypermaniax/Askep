@@ -23,9 +23,12 @@ import (
 	"askep/backend/internal/modules/auth"
 	"askep/backend/internal/modules/inventaris"
 	"askep/backend/internal/modules/kamar"
+	"askep/backend/internal/modules/kegiatan"
 	"askep/backend/internal/modules/keuangan"
 	"askep/backend/internal/modules/pendaftaran"
+	"askep/backend/internal/modules/pengumuman"
 	"askep/backend/internal/modules/rbac"
+	"askep/backend/internal/modules/tamu"
 	"askep/backend/internal/modules/warga"
 	"askep/backend/internal/server"
 	"github.com/google/uuid"
@@ -102,6 +105,10 @@ func resetTestDatabase(t *testing.T, db *gorm.DB, cfg config.Config) {
 	t.Helper()
 	models := []any{
 		&audit.Log{},
+		&tamu.Tamu{},
+		&pengumuman.Pengumuman{},
+		&kegiatan.AbsensiKegiatan{},
+		&kegiatan.Kegiatan{},
 		&keuangan.Pembayaran{},
 		&keuangan.Tagihan{},
 		&pendaftaran.DokumenPendaftaran{},

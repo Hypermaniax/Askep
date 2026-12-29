@@ -13,11 +13,15 @@ import (
 	"askep/backend/internal/middleware"
 	"askep/backend/internal/modules/asrama"
 	"askep/backend/internal/modules/auth"
+	"askep/backend/internal/modules/dashboard"
 	"askep/backend/internal/modules/inventaris"
 	"askep/backend/internal/modules/kamar"
+	"askep/backend/internal/modules/kegiatan"
 	"askep/backend/internal/modules/keuangan"
 	"askep/backend/internal/modules/pendaftaran"
+	"askep/backend/internal/modules/pengumuman"
 	"askep/backend/internal/modules/rbac"
+	"askep/backend/internal/modules/tamu"
 	"askep/backend/internal/modules/warga"
 	"askep/backend/internal/storage"
 	"github.com/gin-gonic/gin"
@@ -61,6 +65,9 @@ func NewRouter(cfg config.Config, db *gorm.DB) *gin.Engine {
 		kamar.RegisterRoutes(protected, kamar.NewHandler(kamar.NewService(db)), access, asramaMiddleware)
 		inventaris.RegisterRoutes(protected, inventaris.NewHandler(inventaris.NewService(db)), access, asramaMiddleware)
 		warga.RegisterRoutes(protected, warga.NewHandler(warga.NewService(db, access)), access, asramaMiddleware)
+		tamu.RegisterRoutes(protected, tamu.NewHandler(tamu.NewService(db)), access, asramaMiddleware)
+		pengumuman.RegisterRoutes(protected, pengumuman.NewHandler(pengumuman.NewService(db, access)), access, asramaMiddleware)
+		dashboard.RegisterRoutes(protected, dashboard.NewHandler(dashboard.NewService(db, access)))
 
 		store, storeErr := storage.NewStore(cfg.UploadDir, cfg.MaxUploadMB)
 		if storeErr != nil {
@@ -68,6 +75,11 @@ func NewRouter(cfg config.Config, db *gorm.DB) *gin.Engine {
 		} else {
 			pendaftaran.RegisterRoutes(protected, pendaftaran.NewHandler(pendaftaran.NewService(db, store, access)), access, asramaMiddleware)
 			keuangan.RegisterRoutes(protected, keuangan.NewHandler(keuangan.NewService(db, store, access)), access, asramaMiddleware)
+			kegiatanService := kegiatan.NewService(db, store, access)
+			kegiatanHandler := kegiatan.NewHandler(kegiatanService)
+			kegiatan.RegisterRoutes(protected, kegiatanHandler, access, asramaMiddleware)
+			public := v1.Group("/public", middleware.PublicRateLimit())
+			kegiatan.RegisterPublicRoutes(public, kegiatanHandler)
 		}
 	}
 
