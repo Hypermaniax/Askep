@@ -21,7 +21,7 @@
 - [x] 🤖 Halaman Buku Tamu: tabel (nama, asal, tujuan, warga dituju, jam masuk, jam keluar) + filter tanggal
 - [x] 🤖 Aksi catat tamu (nama, no HP, asal, tujuan, warga dituju opsional, catatan) dan isi jam keluar
 
-- [ ] 👤 Uji alur utama: catat tamu masuk → isi jam keluar → filter tanggal
+- [x] 👤 Uji alur utama: catat tamu masuk → isi jam keluar → filter tanggal
 - [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
@@ -29,7 +29,7 @@
 - [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
 - [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
 - [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
-- [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
+- [x] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 

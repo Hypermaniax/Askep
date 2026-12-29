@@ -168,6 +168,24 @@ test('calon warga mengisi pendaftaran, memilih asrama terbuka, ganti asrama saat
         ],
       })
     }
+    if (path === '/dashboard' && method === 'GET') {
+      return ok(route, {
+        mode: 'calon_warga',
+        pendaftaran: pendaftaran
+          ? {
+              id: pendaftaran.id,
+              asrama_id: pendaftaran.asrama_id,
+              asrama_nama: pendaftaran.asrama_nama,
+              status: pendaftaran.status,
+              catatan: pendaftaran.catatan,
+              alasan_penolakan: pendaftaran.alasan_penolakan,
+              reviewed_at: pendaftaran.reviewed_at,
+              created_at: pendaftaran.created_at,
+              updated_at: pendaftaran.updated_at,
+            }
+          : undefined,
+      })
+    }
     if (path === '/pendaftaran/saya' && method === 'GET') {
       return ok(route, {
         pendaftaran,

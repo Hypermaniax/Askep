@@ -6,9 +6,9 @@ Setelah task: [task-03g-fe](../../tasks/fe/task-03g-fe-buku-tamu.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI buku tamu berjalan dengan data nyata dari API (catat tamu masuk → isi jam keluar → filter tanggal)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (jam keluar lebih awal ditolak, warga dituju opsional, filter kosong)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI buku tamu berjalan dengan data nyata dari API (catat tamu masuk → isi jam keluar → filter tanggal)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (jam keluar lebih awal ditolak, warga dituju opsional, filter kosong)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -31,5 +31,5 @@ Setelah task: [task-03g-fe](../../tasks/fe/task-03g-fe-buku-tamu.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
+- Pass / Fail / N/A: Pass
 - Catatan: ______
