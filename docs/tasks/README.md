@@ -30,9 +30,9 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-03d-be](./be/task-03d-be-keuangan.md) | Backend: keuangan | [audit-03d-be](../audits/be/audit-03d-be-keuangan.md) | Pass |
 | [task-03d-fe](./fe/task-03d-fe-keuangan.md) | Frontend: tagihan & verifikasi pembayaran | [audit-03d-fe](../audits/fe/audit-03d-fe-keuangan.md) | Pass |
 | [task-03e-be](./be/task-03e-be-inventaris.md) | Backend: inventaris & fasilitas | [audit-03e-be](../audits/be/audit-03e-be-inventaris.md) | Pass |
-| [task-03e-fe](./fe/task-03e-fe-inventaris.md) | Frontend: inventaris & fasilitas | [audit-03e-fe](../audits/fe/audit-03e-fe-inventaris.md) | Dikerjakan |
+| [task-03e-fe](./fe/task-03e-fe-inventaris.md) | Frontend: inventaris & fasilitas | [audit-03e-fe](../audits/fe/audit-03e-fe-inventaris.md) | Pass |
 | [task-03f-be](./be/task-03f-be-absensi-kegiatan.md) | Backend: absensi kegiatan | [audit-03f-be](../audits/be/audit-03f-be-absensi-kegiatan.md) | Pass |
-| [task-03f-fe](./fe/task-03f-fe-absensi-kegiatan.md) | Frontend: kegiatan & absensi | [audit-03f-fe](../audits/fe/audit-03f-fe-absensi-kegiatan.md) | Pending |
+| [task-03f-fe](./fe/task-03f-fe-absensi-kegiatan.md) | Frontend: kegiatan & absensi | [audit-03f-fe](../audits/fe/audit-03f-fe-absensi-kegiatan.md) | Dikerjakan |
 | [task-03g-be](./be/task-03g-be-buku-tamu.md) | Backend: buku tamu | [audit-03g-be](../audits/be/audit-03g-be-buku-tamu.md) | Pass |
 | [task-03g-fe](./fe/task-03g-fe-buku-tamu.md) | Frontend: buku tamu | [audit-03g-fe](../audits/fe/audit-03g-fe-buku-tamu.md) | Pending |
 | [task-03h-be](./be/task-03h-be-pengumuman-dashboard.md) | Backend: pengumuman & dashboard | [audit-03h-be](../audits/be/audit-03h-be-pengumuman-dashboard.md) | Pass |

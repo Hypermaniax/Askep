@@ -6,9 +6,9 @@ Setelah task: [task-03e-fe](../../tasks/fe/task-03e-fe-inventaris.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI inventaris & fasilitas berjalan dengan data nyata dari API (tambah inventaris per kamar, tambah fasilitas umum, edit kondisi, hapus dengan konfirmasi)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (kamar tidak tersedia/fasilitas umum, validasi jumlah, role tanpa izin tidak melihat aksi mutasi)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI inventaris & fasilitas berjalan dengan data nyata dari API (tambah inventaris per kamar, tambah fasilitas umum, edit kondisi, hapus dengan konfirmasi)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (kamar tidak tersedia/fasilitas umum, validasi jumlah, role tanpa izin tidak melihat aksi mutasi)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -31,5 +31,5 @@ Setelah task: [task-03e-fe](../../tasks/fe/task-03e-fe-inventaris.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
-- Catatan: ______
+- Pass / Fail / N/A: Pass
+- Catatan: Diverifikasi user ("lanjut") dan dilanjutkan ke Task 03f-FE pada 2026-12-30.

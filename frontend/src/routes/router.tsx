@@ -20,6 +20,8 @@ import { ChangePasswordPage } from '@/pages/profile/ChangePasswordPage'
 import { ProfilePage } from '@/pages/profile/ProfilePage'
 import { DataWargaPage } from '@/pages/warga/DataWargaPage'
 import { InventarisPage } from '@/pages/inventaris/InventarisPage'
+import { KegiatanPage } from '@/pages/kegiatan/KegiatanPage'
+import { KegiatanDetailPage } from '@/pages/kegiatan/KegiatanDetailPage'
 import { MenuListPage } from '@/pages/rbac/MenuListPage'
 import { RoleListPage } from '@/pages/rbac/RoleListPage'
 import { RequireAuth, RequireGuest, RequirePermission } from '@/routes/guards'
@@ -99,6 +101,22 @@ export function AppRoutes() {
             element={
               <RequirePermission menuKode="data_warga">
                 <DataWargaPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="activity-attendance"
+            element={
+              <RequirePermission menuKode="absensi_kegiatan">
+                <KegiatanPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="activity-attendance/:id"
+            element={
+              <RequirePermission menuKode="absensi_kegiatan">
+                <KegiatanDetailPage />
               </RequirePermission>
             }
           />

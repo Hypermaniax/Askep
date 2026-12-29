@@ -12,30 +12,30 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 03f-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 03f-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman Kegiatan pengelola: daftar kegiatan + form tambah/edit/hapus dengan konfirmasi; field `lokasi`, cover opsional, toggle **Tampil di publik** (`tampil_di_publik`, default nonaktif)
-- [ ] 🤖 Halaman detail kegiatan: daftar warga + pilihan status kehadiran + ringkasan rekap; badge status publik/internal yang jelas
-- [ ] 🤖 Tampilan warga read-only: daftar kegiatan asrama + status kehadiran sendiri (tanpa aksi tandai, tanpa toggle publikasi)
-- [ ] 🤖 Integrasi upload/hapus cover kegiatan sesuai API (preview, validasi ukuran/format, hapus opsional) tanpa mengekspos path privat
+- [x] 🤖 Halaman Kegiatan pengelola: daftar kegiatan + form tambah/edit/hapus dengan konfirmasi; field `lokasi`, cover opsional, toggle **Tampil di publik** (`tampil_di_publik`, default nonaktif)
+- [x] 🤖 Halaman detail kegiatan: daftar warga + pilihan status kehadiran + ringkasan rekap; badge status publik/internal yang jelas
+- [x] 🤖 Tampilan warga read-only: daftar kegiatan asrama + status kehadiran sendiri (tanpa aksi tandai, tanpa toggle publikasi)
+- [x] 🤖 Integrasi upload/hapus cover kegiatan sesuai API (preview, validasi ukuran/format, hapus opsional) tanpa mengekspos path privat
 
 - [ ] 👤 Uji alur utama: pengelola buat "Yasinan" (lokasi, cover, toggle publik) → tandai kehadiran → lihat rekap; warga melihat kehadiran sendiri
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan menampilkan aksi tandai/edit/toggle publik untuk warga; jangan menampilkan kegiatan asrama lain; jangan menampilkan agenda publik di halaman internal (itu task 03r-FE)
+- [x] 🤖 Jangan menampilkan aksi tandai/edit/toggle publik untuk warga; jangan menampilkan kegiatan asrama lain; jangan menampilkan agenda publik di halaman internal (itu task 03r-FE)
 
 ---
 

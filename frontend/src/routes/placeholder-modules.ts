@@ -9,7 +9,6 @@ export const placeholderModules: PlaceholderModule[] = [
   { path: 'organization', menuKode: 'struktur_organisasi', title: 'Struktur Organisasi' },
   { path: 'announcements', menuKode: 'pengumuman', title: 'Pengumuman' },
   { path: 'manage/news', menuKode: 'berita', title: 'Kelola Berita' },
-  { path: 'activity-attendance', menuKode: 'absensi_kegiatan', title: 'Absensi Kegiatan' },
   { path: 'complaints', menuKode: 'pengaduan', title: 'Pengaduan & Kerusakan' },
   { path: 'violations', menuKode: 'pelanggaran', title: 'Pelanggaran' },
   { path: 'area-bookings', menuKode: 'peminjaman_area', title: 'Peminjaman Area' },
