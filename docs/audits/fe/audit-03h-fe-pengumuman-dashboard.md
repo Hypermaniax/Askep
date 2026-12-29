@@ -34,5 +34,5 @@ Setelah task: [task-03h-fe](../../tasks/fe/task-03h-fe-pengumuman-dashboard.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
+- Pass / Fail / N/A: Pass
 - Catatan: ______

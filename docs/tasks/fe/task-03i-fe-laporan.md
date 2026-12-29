@@ -12,29 +12,29 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 03i-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 03i-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman Laporan: pilih jenis laporan + filter periode/tanggal + tombol unduh Excel/CSV/PDF
-- [ ] 🤖 Tombol ekspor hanya tampil jika `can_export` menu `laporan`; state tanpa izin untuk role tanpa akses
-- [ ] 🤖 Super Admin dapat memilih asrama atau Semua Asrama sebelum mengunduh
+- [x] 🤖 Halaman Laporan: pilih jenis laporan + filter periode/tanggal + tombol unduh Excel/CSV/PDF
+- [x] 🤖 Tombol ekspor hanya tampil jika `can_export` menu `laporan`; state tanpa izin untuk role tanpa akses
+- [x] 🤖 Super Admin dapat memilih asrama atau Semua Asrama sebelum mengunduh
 
 - [ ] 👤 Uji alur utama: pilih jenis laporan → filter periode → unduh Excel/CSV/PDF
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan menampilkan tombol unduh tanpa izin; jangan membuat ekspor di klien
+- [x] 🤖 Jangan menampilkan tombol unduh tanpa izin; jangan membuat ekspor di klien
 
 ---
 

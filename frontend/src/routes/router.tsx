@@ -24,6 +24,7 @@ import { KegiatanPage } from '@/pages/kegiatan/KegiatanPage'
 import { KegiatanDetailPage } from '@/pages/kegiatan/KegiatanDetailPage'
 import { TamuPage } from '@/pages/tamu/TamuPage'
 import { PengumumanPage } from '@/pages/pengumuman/PengumumanPage'
+import { LaporanPage } from '@/pages/laporan/LaporanPage'
 import { MenuListPage } from '@/pages/rbac/MenuListPage'
 import { RoleListPage } from '@/pages/rbac/RoleListPage'
 import { RequireAuth, RequireGuest, RequirePermission } from '@/routes/guards'
@@ -119,6 +120,14 @@ export function AppRoutes() {
             element={
               <RequirePermission menuKode="buku_tamu">
                 <TamuPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="reports"
+            element={
+              <RequirePermission menuKode="laporan">
+                <LaporanPage />
               </RequirePermission>
             }
           />
