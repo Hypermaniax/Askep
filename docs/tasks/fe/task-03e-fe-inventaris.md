@@ -12,29 +12,29 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 03e-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 03e-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman Inventaris: tabel/daftar dengan badge kondisi, filter lokasi (kamar/fasilitas umum), kategori, kondisi, pencarian + pagination
-- [ ] 🤖 Form tambah/edit (kamar/fasilitas umum, kategori, jumlah, kondisi, catatan) + dialog konfirmasi hapus
+- [x] 🤖 Halaman Inventaris: tabel/daftar dengan badge kondisi, filter lokasi (kamar/fasilitas umum), kategori, kondisi, pencarian + pagination
+- [x] 🤖 Form tambah/edit (kamar/fasilitas umum, kategori, jumlah, kondisi, catatan) + dialog konfirmasi hapus
 
 - [ ] 👤 Uji alur utama: tambah inventaris per kamar, tambah fasilitas umum, edit kondisi, hapus dengan konfirmasi
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan tampilkan aksi tambah/edit/hapus untuk role tanpa `can_manage`
-- [ ] 🤖 Jangan memilih kamar asrama lain dari UI
+- [x] 🤖 Jangan tampilkan aksi tambah/edit/hapus untuk role tanpa `can_manage`
+- [x] 🤖 Jangan memilih kamar asrama lain dari UI
 
 ---
 

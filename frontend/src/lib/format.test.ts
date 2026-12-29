@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatPublishedAt, formatTanggal, formatWaktu } from './format'
+import { formatPublishedAt, formatRupiah, formatTanggal, formatWaktu } from './format'
 
 describe('format', () => {
   it('memformat tanggal YYYY-MM-DD dengan locale id-ID tanpa pergeseran zona waktu', () => {
@@ -18,5 +18,12 @@ describe('format', () => {
     expect(formatWaktu('09:00')).toBe('09:00 WIB')
     expect(formatWaktu('09:00', '11:30')).toBe('09:00–11:30 WIB')
     expect(formatWaktu('')).toBe('')
+  })
+})
+describe('formatRupiah', () => {
+  it('memformat nominal tanpa spasi setelah Rp', () => {
+    expect(formatRupiah(1250000)).toBe('Rp1.250.000')
+    expect(formatRupiah(0)).toBe('Rp0')
+    expect(formatRupiah(null)).toBe('')
   })
 })

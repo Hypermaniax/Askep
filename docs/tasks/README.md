@@ -20,17 +20,17 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-00](./task-00-setup-env.md) | Env + tools | [audit-00](../audits/audit-00.md) | Pass |
 | [task-01](./task-01-scaffold.md) | Scaffold | [audit-01](../audits/audit-01.md) | Pass |
 | [task-02-be](./be/task-02-be-auth-tenant.md) | Backend: auth + role dasar + isolasi asrama | [audit-02-be](../audits/be/audit-02-be-auth-tenant.md) | Pass |
-| [task-02-fe](./fe/task-02-fe-auth-tenant.md) | Frontend: auth + profil | [audit-02-fe](../audits/fe/audit-02-fe-auth-tenant.md) | Dikerjakan |
+| [task-02-fe](./fe/task-02-fe-auth-tenant.md) | Frontend: auth + profil | [audit-02-fe](../audits/fe/audit-02-fe-auth-tenant.md) | Pass |
 | [task-03a-be](./be/task-03a-be-rbac-asrama.md) | Backend: asrama, menu, role & akses | [audit-03a-be](../audits/be/audit-03a-be-rbac-asrama.md) | Pass |
-| [task-03a-fe](./fe/task-03a-fe-rbac-asrama.md) | Frontend: manajemen asrama/menu/role & sidebar | [audit-03a-fe](../audits/fe/audit-03a-fe-rbac-asrama.md) | Pending |
+| [task-03a-fe](./fe/task-03a-fe-rbac-asrama.md) | Frontend: manajemen asrama/menu/role & sidebar | [audit-03a-fe](../audits/fe/audit-03a-fe-rbac-asrama.md) | Pass |
 | [task-03b-be](./be/task-03b-be-pendaftaran.md) | Backend: pendaftaran warga | [audit-03b-be](../audits/be/audit-03b-be-pendaftaran.md) | Pass |
-| [task-03b-fe](./fe/task-03b-fe-pendaftaran.md) | Frontend: form & persetujuan pendaftaran | [audit-03b-fe](../audits/fe/audit-03b-fe-pendaftaran.md) | Pending |
+| [task-03b-fe](./fe/task-03b-fe-pendaftaran.md) | Frontend: form & persetujuan pendaftaran | [audit-03b-fe](../audits/fe/audit-03b-fe-pendaftaran.md) | Pass |
 | [task-03c-be](./be/task-03c-be-warga-kamar.md) | Backend: data warga, kamar & pindah kamar | [audit-03c-be](../audits/be/audit-03c-be-warga-kamar.md) | Pass |
-| [task-03c-fe](./fe/task-03c-fe-warga-kamar.md) | Frontend: data warga & kamar | [audit-03c-fe](../audits/fe/audit-03c-fe-warga-kamar.md) | Pending |
+| [task-03c-fe](./fe/task-03c-fe-warga-kamar.md) | Frontend: data warga & kamar | [audit-03c-fe](../audits/fe/audit-03c-fe-warga-kamar.md) | Pass |
 | [task-03d-be](./be/task-03d-be-keuangan.md) | Backend: keuangan | [audit-03d-be](../audits/be/audit-03d-be-keuangan.md) | Pass |
-| [task-03d-fe](./fe/task-03d-fe-keuangan.md) | Frontend: tagihan & verifikasi pembayaran | [audit-03d-fe](../audits/fe/audit-03d-fe-keuangan.md) | Pending |
+| [task-03d-fe](./fe/task-03d-fe-keuangan.md) | Frontend: tagihan & verifikasi pembayaran | [audit-03d-fe](../audits/fe/audit-03d-fe-keuangan.md) | Pass |
 | [task-03e-be](./be/task-03e-be-inventaris.md) | Backend: inventaris & fasilitas | [audit-03e-be](../audits/be/audit-03e-be-inventaris.md) | Pass |
-| [task-03e-fe](./fe/task-03e-fe-inventaris.md) | Frontend: inventaris & fasilitas | [audit-03e-fe](../audits/fe/audit-03e-fe-inventaris.md) | Pending |
+| [task-03e-fe](./fe/task-03e-fe-inventaris.md) | Frontend: inventaris & fasilitas | [audit-03e-fe](../audits/fe/audit-03e-fe-inventaris.md) | Dikerjakan |
 | [task-03f-be](./be/task-03f-be-absensi-kegiatan.md) | Backend: absensi kegiatan | [audit-03f-be](../audits/be/audit-03f-be-absensi-kegiatan.md) | Pass |
 | [task-03f-fe](./fe/task-03f-fe-absensi-kegiatan.md) | Frontend: kegiatan & absensi | [audit-03f-fe](../audits/fe/audit-03f-fe-absensi-kegiatan.md) | Pending |
 | [task-03g-be](./be/task-03g-be-buku-tamu.md) | Backend: buku tamu | [audit-03g-be](../audits/be/audit-03g-be-buku-tamu.md) | Pass |

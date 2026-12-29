@@ -41,3 +41,25 @@ export function formatWaktu(mulai: string, selesai?: string | null): string {
   }
   return end ? `${start}–${end} WIB` : `${start} WIB`
 }
+
+const rupiahFormatter = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  maximumFractionDigits: 0,
+})
+
+export function formatRupiah(value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return ''
+  }
+  return rupiahFormatter.format(value).replace(/\s/g, '')
+}
+
+const byteFormatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 })
+
+export function formatUkuranBerkas(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes < 0) return ''
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${byteFormatter.format(bytes / 1024)} KB`
+  return `${byteFormatter.format(bytes / (1024 * 1024))} MB`
+}

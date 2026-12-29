@@ -6,9 +6,9 @@ Setelah task: [task-02-fe](../../tasks/fe/task-02-fe-auth-tenant.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI auth, role dasar & isolasi asrama berjalan dengan data nyata dari API (daftar → masuk → buka profil → ganti password → logout)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (password salah, sesi kedaluwarsa, user multi-asrama memilih asrama)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI auth, role dasar & isolasi asrama berjalan dengan data nyata dari API (daftar → masuk → buka profil → ganti password → logout)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (password salah, sesi kedaluwarsa, user multi-asrama memilih asrama)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -31,5 +31,5 @@ Setelah task: [task-02-fe](../../tasks/fe/task-02-fe-auth-tenant.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
-- Catatan: ______
+- Pass / Fail / N/A: Pass
+- Catatan: Disetujui user 2026-12-29: auth selesai, lanjut task berikutnya.

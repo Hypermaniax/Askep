@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   AUTH_UNAUTHORIZED_EVENT,
   ApiError,
+  apiDownload,
   apiRequest,
   resolveApiAssetUrl,
   setActiveAsramaId,
@@ -110,5 +111,36 @@ describe('resolveApiAssetUrl', () => {
       'https://cdn.example.com/cover.png',
     )
     expect(resolveApiAssetUrl(null)).toBeNull()
+  })
+})
+
+describe('apiDownload', () => {
+  it('mengunduh blob dengan cookie dan memetakan error envelope', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(new Blob(['dokumen']), {
+          status: 200,
+          headers: { 'Content-Type': 'application/pdf' },
+        }),
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({ error: { code: 'FORBIDDEN', message: 'Tidak boleh.' } }, 403),
+      )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const blob = await apiDownload('/pendaftaran/dokumen/d1')
+
+    expect(blob).toBeInstanceOf(Blob)
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+    expect(new Headers(init.headers).get('Accept')).toBe('*/*')
+    expect(init.credentials).toBe('include')
+
+    const error = await apiDownload('/pendaftaran/dokumen/d2').catch((caught: unknown) => caught)
+    expect(error).toBeInstanceOf(ApiError)
+    if (error instanceof ApiError) {
+      expect(error.status).toBe(403)
+      expect(error.message).toBe('Tidak boleh.')
+    }
   })
 })

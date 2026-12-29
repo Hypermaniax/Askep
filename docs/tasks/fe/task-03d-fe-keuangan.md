@@ -12,30 +12,30 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 03d-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 03d-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman Tagihan warga: list + status + filter periode, form upload bukti, riwayat penolakan & catatan
-- [ ] 🤖 Halaman Keuangan pengelola: daftar tagihan (filter status/periode/warga), antrean pembayaran pending, detail bukti, aksi verifikasi/tolak dengan konfirmasi/catatan
-- [ ] 🤖 Format nominal `Rp1.250.000`, tanggal locale `id-ID`; tampilkan batas upload & format file
+- [x] 🤖 Halaman Tagihan warga: list + status + filter periode, form upload bukti, riwayat penolakan & catatan
+- [x] 🤖 Halaman Keuangan pengelola: daftar tagihan (filter status/periode/warga), antrean pembayaran pending, detail bukti, aksi verifikasi/tolak dengan konfirmasi/catatan
+- [x] 🤖 Format nominal `Rp1.250.000`, tanggal locale `id-ID`; tampilkan batas upload & format file
 
 - [ ] 👤 Uji alur utama: warga lihat tagihan → upload bukti → pengelola verifikasi (lunas) / tolak → warga upload ulang
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan tampilkan tagihan warga lain; jangan hitung total uang di klien sebagai pengganti server
-- [ ] 🤖 Jangan tampilkan aksi verifikasi/tolak untuk role tanpa izin
+- [x] 🤖 Jangan tampilkan tagihan warga lain; jangan hitung total uang di klien sebagai pengganti server
+- [x] 🤖 Jangan tampilkan aksi verifikasi/tolak untuk role tanpa izin
 
 ---
 

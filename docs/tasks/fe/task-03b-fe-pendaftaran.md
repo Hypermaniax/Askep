@@ -12,31 +12,31 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 03b-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 03b-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman form pendaftaran: dropdown asrama aktif yang membuka pendaftaran, data diri, upload dokumen; error validasi tampil per field
-- [ ] 🤖 Halaman status pendaftaran calon warga: status `pending`/`approved`/`rejected` + alasan; aksi ganti asrama saat `pending`
-- [ ] 🤖 Halaman pengelola: daftar pendaftaran (filter status, pagination), detail + dokumen, aksi setujui/tolak dengan alasan
-- [ ] 🤖 Menu calon warga hanya Dashboard (status), Pendaftaran, Profil; route lain ditolak/state tanpa izin
+- [x] 🤖 Halaman form pendaftaran: dropdown asrama aktif yang membuka pendaftaran, data diri, upload dokumen; error validasi tampil per field
+- [x] 🤖 Halaman status pendaftaran calon warga: status `pending`/`approved`/`rejected` + alasan; aksi ganti asrama saat `pending`
+- [x] 🤖 Halaman pengelola: daftar pendaftaran (filter status, pagination), detail + dokumen, aksi setujui/tolak dengan alasan
+- [x] 🤖 Menu calon warga hanya Dashboard (status), Pendaftaran, Profil; route lain ditolak/state tanpa izin
 
 - [ ] 👤 Uji alur utama: daftar akun → isi pendaftaran → ganti asrama saat pending → pengelola approve/reject
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan menampilkan asrama yang menutup pendaftaran di dropdown; jangan izinkan ganti asrama setelah diputuskan
-- [ ] 🤖 Jangan hardcode daftar asrama; ambil dari API
+- [x] 🤖 Jangan menampilkan asrama yang menutup pendaftaran di dropdown; jangan izinkan ganti asrama setelah diputuskan
+- [x] 🤖 Jangan hardcode daftar asrama; ambil dari API
 
 ---
 

@@ -78,7 +78,7 @@ export function resolveApiAssetUrl(path: string | null | undefined): string | nu
   return `${origin}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+function buildHeaders(init: RequestInit): Headers {
   const headers = new Headers(init.headers)
   headers.set('Accept', 'application/json')
 
@@ -90,6 +90,34 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     headers.set('X-Asrama-Id', activeAsramaId)
   }
 
+  return headers
+}
+
+function notifyUnauthorized(status: number, normalizedPath: string) {
+  if (
+    status === 401 &&
+    normalizedPath !== '/auth/login' &&
+    normalizedPath !== '/auth/register' &&
+    typeof window !== 'undefined'
+  ) {
+    window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT))
+  }
+}
+
+function buildApiError(response: Response, payload: unknown): ApiError {
+  const envelope = payload as ErrorEnvelope | null
+  const error = envelope?.error
+  const details = Array.isArray(error?.details) ? error.details : null
+  return new ApiError(
+    response.status,
+    error?.code ?? 'HTTP_ERROR',
+    error?.message ?? `Permintaan gagal (${response.status})`,
+    details,
+  )
+}
+
+export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = buildHeaders(init)
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
   const response = await fetch(`${getBaseUrl()}${normalizedPath}`, {
     ...init,
@@ -98,31 +126,35 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   })
   const payload = await readPayload(response)
 
-  if (
-    response.status === 401 &&
-    normalizedPath !== '/auth/login' &&
-    normalizedPath !== '/auth/register' &&
-    typeof window !== 'undefined'
-  ) {
-    window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT))
-  }
+  notifyUnauthorized(response.status, normalizedPath)
 
   if (!response.ok) {
-    const envelope = payload as ErrorEnvelope | null
-    const error = envelope?.error
-    const details = Array.isArray(error?.details) ? error.details : null
-    throw new ApiError(
-      response.status,
-      error?.code ?? 'HTTP_ERROR',
-      error?.message ?? `Permintaan gagal (${response.status})`,
-      details,
-    )
+    throw buildApiError(response, payload)
   }
 
   if (response.status === 204) {
     return undefined as T
   }
   return payload as T
+}
+
+export async function apiDownload(path: string, init: RequestInit = {}): Promise<Blob> {
+  const headers = buildHeaders(init)
+  headers.set('Accept', '*/*')
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  const response = await fetch(`${getBaseUrl()}${normalizedPath}`, {
+    ...init,
+    credentials: 'include',
+    headers,
+  })
+
+  if (!response.ok) {
+    const payload = await readPayload(response)
+    notifyUnauthorized(response.status, normalizedPath)
+    throw buildApiError(response, payload)
+  }
+
+  return response.blob()
 }
 
 export const apiClient = {
@@ -142,6 +174,16 @@ export const apiClient = {
       method: 'PATCH',
       body: body === undefined ? undefined : JSON.stringify(body),
     })
+  },
+  put<T>(path: string, body?: unknown, init?: RequestInit): Promise<T> {
+    return apiRequest<T>(path, {
+      ...init,
+      method: 'PUT',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  },
+  download(path: string, init?: RequestInit): Promise<Blob> {
+    return apiDownload(path, init)
   },
   request: apiRequest,
 }

@@ -22,7 +22,7 @@
 - [x] 🤖 Guard route: belum login → halaman masuk; sesi habis/401 → login; tidak menyimpan token di localStorage
 - [x] 🤖 Pemilih asrama aktif dari `GET /me/asramas` untuk user multi-asrama; tampilkan identitas Super Admin tanpa pilihan role per asrama
 
-- [ ] 👤 Uji alur utama: daftar → masuk → buka profil → ganti password → logout
+- [x] 👤 Uji alur utama: daftar → masuk → buka profil → ganti password → logout
 - [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
@@ -30,7 +30,7 @@
 - [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
 - [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
 - [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
-- [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
+- [x] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 

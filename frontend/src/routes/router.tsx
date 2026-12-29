@@ -8,11 +8,22 @@ import { BerandaPage } from '@/pages/beranda/BerandaPage'
 import { BeritaDetailPage } from '@/pages/beranda/BeritaDetailPage'
 import { BeritaPublikPage } from '@/pages/beranda/BeritaPublikPage'
 import { KegiatanPublikPage } from '@/pages/beranda/KegiatanPublikPage'
+import { AsramaListPage } from '@/pages/asrama/AsramaListPage'
 import { DashboardPage } from '@/pages/dashboard/DashboardPage'
+import { KamarPage } from '@/pages/kamar/KamarPage'
+import { PembayaranPage } from '@/pages/keuangan/PembayaranPage'
+import { TagihanPage } from '@/pages/keuangan/TagihanPage'
+import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { PendaftaranPage } from '@/pages/pendaftaran/PendaftaranPage'
 import { ChangePasswordPage } from '@/pages/profile/ChangePasswordPage'
 import { ProfilePage } from '@/pages/profile/ProfilePage'
-import { RequireAuth, RequireGuest } from '@/routes/guards'
+import { DataWargaPage } from '@/pages/warga/DataWargaPage'
+import { InventarisPage } from '@/pages/inventaris/InventarisPage'
+import { MenuListPage } from '@/pages/rbac/MenuListPage'
+import { RoleListPage } from '@/pages/rbac/RoleListPage'
+import { RequireAuth, RequireGuest, RequirePermission } from '@/routes/guards'
+import { placeholderModules } from '@/routes/placeholder-modules'
 
 type BackgroundLocationState = {
   backgroundLocation?: {
@@ -67,6 +78,89 @@ export function AppRoutes() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="profile/password" element={<ChangePasswordPage />} />
+          <Route
+            path="registrations"
+            element={
+              <RequirePermission menuKode="pendaftaran">
+                <PendaftaranPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="rooms"
+            element={
+              <RequirePermission menuKode="kamar">
+                <KamarPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="residents"
+            element={
+              <RequirePermission menuKode="data_warga">
+                <DataWargaPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="inventory"
+            element={
+              <RequirePermission menuKode="inventaris">
+                <InventarisPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="finance/bills"
+            element={
+              <RequirePermission menuKode="keuangan.tagihan">
+                <TagihanPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="finance/payments"
+            element={
+              <RequirePermission menuKode="keuangan.pembayaran">
+                <PembayaranPage />
+              </RequirePermission>
+            }
+          />
+          {placeholderModules.map((module) => (
+            <Route
+              key={module.path}
+              path={module.path}
+              element={
+                <RequirePermission menuKode={module.menuKode}>
+                  <ModulePlaceholderPage title={module.title} />
+                </RequirePermission>
+              }
+            />
+          ))}
+          <Route
+            path="settings/dormitories"
+            element={
+              <RequirePermission menuKode="pengaturan.asrama">
+                <AsramaListPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="settings/roles"
+            element={
+              <RequirePermission menuKode="pengaturan.role">
+                <RoleListPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="settings/menus"
+            element={
+              <RequirePermission menuKode="pengaturan.menu">
+                <MenuListPage />
+              </RequirePermission>
+            }
+          />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
