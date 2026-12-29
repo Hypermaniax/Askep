@@ -16,7 +16,7 @@ Setelah task: [task-03q-fe](../../tasks/fe/task-03q-fe-berita.md)
 - [ ] Semua panggilan API memakai endpoint internal resmi (bukan `/public/*`); sesi mengandalkan cookie; 401/403 ditangani ke login/state tanpa izin
 - [ ] Custom hooks `useBeritaList/Detail/Form/Actions` dipakai; query key memuat `asramaId`; invalidasi setelah mutasi & ganti asrama
 - [ ] Form, cover, publish/unpublish, hapus konfirmasi, dan state loading/kosong/error/sukses/disabled/tanpa izin terpenuhi; isi berita dirender aman
-- [ ] Route `/kelola/berita` terproteksi; warga default tidak melihat menu; Super Admin memilih asrama untuk aksi tulis
+- [ ] Route `/manage/news` terproteksi; warga default tidak melihat menu; Super Admin memilih asrama untuk aksi tulis
 - [ ] Test frontend/E2E terkait lulus; hasil dicatat di Bukti ([testing.md](../../testing.md))
 - [ ] Kontrol keamanan terkait UI lulus; tidak ada temuan kritis ([keamanan-checklist.md](../../keamanan-checklist.md))
 

@@ -13,7 +13,7 @@
 ## 1. Data & logika domain
 
 - [x] 🤖 Model GORM + AutoMigrate `users`, `sessions`, `audit_logs` + helper `audit.Record` append-only (tanpa PII/secret)
-- [x] 🤖 Seed `menus` bergrup final (22 menu daun + 5 grup, termasuk `berita` berpath `/kelola/berita`; tanpa endpoint hapus) dan role global `super_admin` (`is_locked=true`)
+- [x] 🤖 Seed `menus` bergrup final (22 menu daun + 5 grup, termasuk `berita` berpath `/manage/news`; tanpa endpoint hapus) dan role global `super_admin` (`is_locked=true`)
 - [x] 🤖 Daftar akun: email unik, password argon2id, profil dasar; akun baru tanpa role asrama (calon warga)
 - [x] 🤖 Masuk: rate limit + pesan error generik; JWT cookie `HttpOnly`, `SameSite=Lax`, `Secure` di production + baris `sessions`; logout & revoke sesi; ganti password revoke semua sesi
 - [x] 🤖 Middleware auth: verifikasi JWT → cek session aktif/expired → muat user; proteksi CSRF untuk request mutasi; seed Super Admin dari env (`SEED_SUPERADMIN_EMAIL`/`PASSWORD`)

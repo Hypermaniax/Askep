@@ -41,7 +41,7 @@ export function KegiatanPublikPage() {
   function buildPageHref(targetPage: number): string {
     const next = new URLSearchParams(searchParams)
     next.set('page', String(targetPage))
-    return `/kegiatan?${next.toString()}`
+    return `/activities?${next.toString()}`
   }
 
   function resetPage() {

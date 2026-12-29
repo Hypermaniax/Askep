@@ -12,7 +12,7 @@
 
 ## 1. Data & logika domain
 
-- [x] 🤖 Model GORM + AutoMigrate `asramas`, `roles`, `role_menus`, `user_roles`; lengkapi seed menu bergrup final (**22 daun + 5 grup**, termasuk `berita` di grup `layanan_kegiatan` berpath `/kelola/berita`, tanpa endpoint hapus) dan role default `pengelola`/`warga` per asrama sesuai blueprint §4.1 (`berita` hanya default pengelola `can_view`+`can_manage`; warga tidak mendapat menu internal `berita`)
+- [x] 🤖 Model GORM + AutoMigrate `asramas`, `roles`, `role_menus`, `user_roles`; lengkapi seed menu bergrup final (**22 daun + 5 grup**, termasuk `berita` di grup `layanan_kegiatan` berpath `/manage/news`, tanpa endpoint hapus) dan role default `pengelola`/`warga` per asrama sesuai blueprint §4.1 (`berita` hanya default pengelola `can_view`+`can_manage`; warga tidak mendapat menu internal `berita`)
 - [x] 🤖 CRUD asrama: nama, jenis (`putra`/`putri`), alamat, aturan keanggotaan, iuran nominal, periode tagihan, tanggal jatuh tempo, syarat asal daerah, wajib status pelajar, dokumen wajib, `pendaftaran_dibuka`; buat asrama baru + role default dalam transaksi
 - [x] 🤖 CRUD role per asrama (nama & slug unik per asrama) + grant/revoke `role_menus` (`can_view`, `can_manage`, `can_import`, `can_export`) hanya menu daun; perubahan role tidak menyebar lintas asrama
 - [x] 🤖 Assign anggota per asrama (unique user+asrama; satu role per user per asrama) + daftar anggota; user multi-asrama boleh beda role per asrama
@@ -20,7 +20,7 @@
 - [x] 🤖 Menu: list termasuk grup, toggle `is_active`; tidak ada aksi delete; validasi grup tanpa izin/path
 - [x] 🤖 Endpoint `/me/menus` mengembalikan pohon menu asrama aktif (bukan gabungan); calon warga → Dashboard/Pendaftaran/Profil; Super Admin → semua menu aktif
 - [x] 🤖 Audit event perubahan asrama, role, role_menus, user_roles, menu
-- [x] 🤖 Unit/integration test CRUD, isolasi, independensi role, `/me/menus` per asrama & calon warga, mode Super Admin, seed 22 menu daun + path `berita` `/kelola/berita` + default role pengelola/warga
+- [x] 🤖 Unit/integration test CRUD, isolasi, independensi role, `/me/menus` per asrama & calon warga, mode Super Admin, seed 22 menu daun + path `berita` `/manage/news` + default role pengelola/warga
 
 ## 2. Endpoint & kontrak API
 

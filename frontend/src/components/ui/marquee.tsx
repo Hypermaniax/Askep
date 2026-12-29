@@ -27,13 +27,20 @@ function MarqueeSequence({
           <span
             className={
               index % 2 === 0
-                ? 'rounded-base border-2 border-border bg-primary px-3 py-1.5 text-primary-foreground shadow-hard-sm'
+                ? `rounded-base border-2 border-border px-3 py-1.5 shadow-hard-sm ${
+                    index % 4 === 2
+                      ? 'bg-destructive text-destructive-foreground'
+                      : 'bg-primary text-primary-foreground'
+                  }`
                 : 'px-2 py-1.5 text-foreground'
             }
           >
             {item}
           </span>
-          <span aria-hidden="true" className="text-primary">
+          <span
+            aria-hidden="true"
+            className={index % 2 === 0 ? 'text-primary' : 'text-destructive'}
+          >
             ✦
           </span>
         </span>

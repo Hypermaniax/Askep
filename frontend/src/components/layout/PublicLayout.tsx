@@ -1,16 +1,21 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 import { ButtonLink } from '@/components/ui/button-link'
 import { PixelHeading } from '@/components/ui/pixel-heading'
 import { cn } from '@/lib/utils'
+import { useAuth } from '@/lib/auth-context'
 
 const publicNav = [
   { to: '/', label: 'Beranda', end: true },
-  { to: '/berita', label: 'Berita', end: false },
-  { to: '/kegiatan', label: 'Kegiatan', end: false },
+  { to: '/news', label: 'Berita', end: false },
+  { to: '/activities', label: 'Kegiatan', end: false },
 ]
 
 export function PublicLayout() {
+  const { user } = useAuth()
+  const location = useLocation()
+  const authLinkState = { backgroundLocation: location }
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <a
@@ -66,12 +71,25 @@ export function PublicLayout() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <ButtonLink variant="neutral" size="sm" to="/masuk">
-              Masuk
-            </ButtonLink>
-            <ButtonLink size="sm" to="/daftar">
-              Daftar
-            </ButtonLink>
+            {user ? (
+              <>
+                <ButtonLink variant="neutral" size="sm" to="/profile">
+                  Profil
+                </ButtonLink>
+                <ButtonLink size="sm" to="/dashboard">
+                  Ke Dashboard
+                </ButtonLink>
+              </>
+            ) : (
+              <>
+                <ButtonLink variant="neutral" size="sm" to="/login" state={authLinkState}>
+                  Masuk
+                </ButtonLink>
+                <ButtonLink size="sm" to="/register" state={authLinkState}>
+                  Daftar
+                </ButtonLink>
+              </>
+            )}
           </div>
         </div>
       </header>

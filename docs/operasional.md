@@ -20,7 +20,7 @@
 
 1. Langkah deploy: di target VPS dengan Docker Compose — build/pull image (tag versi), jalankan migrasi GORM AutoMigrate (`docker compose run --rm api migrate`), `docker compose up -d`, reverse proxy HTTPS (Caddy/Nginx) meneruskan ke API & frontend, volume `uploads` dan `postgres_data` terpasang.
 2. Migrasi: skema dikelola model GORM + AutoMigrate di kode (tanpa file SQL); command `migrate` dijalankan sebelum aplikasi baru menerima trafik. AutoMigrate tidak menghapus kolom/tabel; perubahan destruktif butuh persetujuan user + backup dan kompatibel mundur untuk rollback aplikasi.
-3. Smoke test setelah deploy: cek `/healthz` API, buka `/` dan `/berita` tanpa login (hanya konten terbit), login, daftar asrama, cek satu alur baca per modul utama (tagihan, warga, inventaris, absensi, tamu) dengan akun uji.
+3. Smoke test setelah deploy: cek `/healthz` API, buka `/` dan `/news` tanpa login (hanya konten terbit), login, daftar asrama, cek satu alur baca per modul utama (tagihan, warga, inventaris, absensi, tamu) dengan akun uji.
 
 ## 3. Rollback
 

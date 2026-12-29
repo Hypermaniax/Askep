@@ -129,11 +129,11 @@ test('alur publik beranda → berita → detail → kegiatan', async ({ page }) 
   await expect(page.getByRole('heading', { level: 1, name: 'ASKEP' })).toBeVisible()
   await expect(page.getByRole('banner').getByRole('link', { name: 'Masuk' })).toHaveAttribute(
     'href',
-    '/masuk',
+    '/login',
   )
   await expect(page.getByRole('banner').getByRole('link', { name: 'Daftar' })).toHaveAttribute(
     'href',
-    '/daftar',
+    '/register',
   )
   await expect(page.getByRole('link', { name: 'Kegiatan Bakti Sosial' })).toBeVisible()
   await expect(page.getByText('19:30–21:00 WIB')).toBeVisible()
@@ -141,7 +141,7 @@ test('alur publik beranda → berita → detail → kegiatan', async ({ page }) 
   await expect(page).toHaveTitle('Askep — Manajemen Asrama Kepulauan Riau')
 
   await page.getByRole('link', { name: 'Lihat semua berita' }).click()
-  await expect(page).toHaveURL(/\/berita$/)
+  await expect(page).toHaveURL(/\/news$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Berita' })).toBeVisible()
   await expect(page.getByText('Menampilkan 2 dari 10 berita')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Halaman berikutnya' })).toBeVisible()
@@ -151,7 +151,7 @@ test('alur publik beranda → berita → detail → kegiatan', async ({ page }) 
   await expect(page.getByText('Menampilkan 1 dari 1 berita')).toBeVisible()
 
   await page.getByRole('link', { name: /Kegiatan Bakti Sosial/ }).click()
-  await expect(page).toHaveURL(/\/berita\/kegiatan-bakti-sosial$/)
+  await expect(page).toHaveURL(/\/news\/kegiatan-bakti-sosial$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Kegiatan Bakti Sosial' })).toBeVisible()
   await expect(
     page.getByText('<script>alert(1)</script> Isi berita yang aman ditampilkan sebagai teks.'),
@@ -159,8 +159,8 @@ test('alur publik beranda → berita → detail → kegiatan', async ({ page }) 
   expect(dialogOpened).toBe(false)
 
   await page.getByRole('link', { name: 'Kembali ke daftar berita' }).click()
-  await expect(page).toHaveURL(/\/berita$/)
-  await page.goto('/kegiatan')
+  await expect(page).toHaveURL(/\/news$/)
+  await page.goto('/activities')
   await expect(page.getByRole('heading', { level: 1, name: 'Agenda Kegiatan' })).toBeVisible()
   await expect(page.getByText('Yasinan Rutin')).toBeVisible()
 })
@@ -182,15 +182,15 @@ test('marquee berjalan penuh dan menghormati reduced motion', async ({ page }) =
 
 test('state 404 draft dan empty/error state publik', async ({ page }) => {
   await mockPublicApi(page, { empty: true })
-  await page.goto('/berita')
+  await page.goto('/news')
   await expect(page.getByText('Belum ada berita terbit')).toBeVisible()
-  await page.goto('/kegiatan')
+  await page.goto('/activities')
   await expect(page.getByText('Belum ada kegiatan mendatang')).toBeVisible()
-  await page.goto('/berita/draft-rahasia')
+  await page.goto('/news/draft-rahasia')
   await expect(page.getByText('Berita tidak ditemukan')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Kembali ke daftar berita' })).toHaveAttribute(
     'href',
-    '/berita',
+    '/news',
   )
 })
 

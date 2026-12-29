@@ -36,18 +36,18 @@
 - [ ] Auth & sesi (daftar, masuk, keluar, sesi kedaluwarsa, revoke sesi); calon warga hanya Dashboard/Pendaftaran/Profil
 - [ ] Peran/izin: akses terlarang ditolak di server (`can_view`, `can_manage`, `can_import`, `can_export`); menu mengikuti asrama aktif; Super Admin lintas asrama; Manajemen Pengguna hanya Super Admin
 - [ ] Isolasi data antar-asrama (user asrama A tidak bisa membaca/mengubah data asrama B; Super Admin sesuai izin)
-- [ ] RBAC per asrama: satu role per user per asrama, menu nonaktif ditolak, menu tidak bisa dihapus, seed final 22 menu daun + 5 grup (termasuk `berita` path `/kelola/berita`), role Super Admin terkunci & minimal 1 Super Admin aktif
+- [ ] RBAC per asrama: satu role per user per asrama, menu nonaktif ditolak, menu tidak bisa dihapus, seed final 22 menu daun + 5 grup (termasuk `berita` path `/manage/news`), role Super Admin terkunci & minimal 1 Super Admin aktif
 - [ ] Aturan bisnis inti dari blueprint §5 (validasi pendaftaran + pilih asrama + `pendaftaran_dibuka`, kapasitas kamar, pindah kamar alasan wajib, tagihan unik per periode, satu pembayaran pending, transisi status, absensi unik, pelanggaran milik warga, peringatan bentrok peminjaman area)
 - [ ] Operasi multi-langkah/transaksi & idempotensi (approve pendaftaran + role warga, check-in/out, pindah kamar + `mutasi_kamars`, verifikasi pembayaran, import Excel all-or-nothing, scheduler tagihan)
 - [ ] Audit read-only: aksi sensitif tercatat tanpa PII/secret; tidak ada endpoint mutasi audit
-- [ ] Konten publik: `/public/berita`, `/public/berita/{slug}`, `/public/kegiatan`, cover — hanya konten terbit/`tampil_di_publik` mendatang, lintas asrama berlabel asrama, tanpa PII/created_by/absensi, rate limit; draft/non-publik 404; menu internal `berita` (`/kelola/berita`) tetap terproteksi
+- [ ] Konten publik: `/public/berita`, `/public/berita/{slug}`, `/public/kegiatan`, cover — hanya konten terbit/`tampil_di_publik` mendatang, lintas asrama berlabel asrama, tanpa PII/created_by/absensi, rate limit; draft/non-publik 404; menu internal `berita` (`/manage/news`) tetap terproteksi
 - [ ] Custom hooks FE (`use<Domain>List/Detail/Form/Actions`) & pola BE/FE wajib ([pola BE](./patterns/be/_contoh-modul-domain.md), [pola FE](./patterns/fe/_contoh-fitur.md)); halaman publik memakai `features/beranda/` + query key `'public'`
 - [ ] Validasi input (`go-playground/validator`) & pesan error 422 per field; semua akses DB lewat GORM tanpa raw SQL
 - [ ] Upload/file: MIME asli, ukuran maks 5 MB, akses privat, dokumen/bukti hanya via endpoint berizin
 - [ ] Import/export Excel: validasi per baris, izin `can_import`/`can_export`, error per baris tanpa data tersimpan
 - [ ] Laporan Excel/CSV + PDF: filter asrama & izin
 - [ ] Alur kritis end-to-end (login → daftar → approve → kamar → tagihan → upload bukti → verifikasi → laporan)
-- [ ] E2E publik: `/` → `/berita` → detail berita terbit → `/kegiatan`; draft/non-publik tidak tampil; tombol Masuk/Daftar dan "Ke Dashboard" untuk user login; marquee dapat dijeda & reduced motion
+- [ ] E2E publik: `/` → `/news` → detail berita terbit → `/activities`; draft/non-publik tidak tampil; tombol Masuk/Daftar dan "Ke Dashboard" untuk user login; marquee dapat dijeda & reduced motion
 
 ---
 

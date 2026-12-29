@@ -618,7 +618,7 @@ func TestBeritaIntegration(t *testing.T) {
 		t.Fatalf("me menus warga status=%d body=%v", status, body)
 	}
 	menusRaw, _ := json.Marshal(body)
-	if strings.Contains(string(menusRaw), "/kelola/berita") {
+	if strings.Contains(string(menusRaw), "/manage/news") {
 		t.Fatalf("warga default tidak boleh melihat menu internal berita: %s", menusRaw)
 	}
 	status, body, _ = env.doJSON(t, http.MethodGet, "/api/v1/berita", nil, headerA)
@@ -666,7 +666,7 @@ func TestBeritaIntegration(t *testing.T) {
 		t.Fatalf("me menus warga berizin status=%d body=%v", status, body)
 	}
 	menusRaw, _ = json.Marshal(body)
-	if !strings.Contains(string(menusRaw), "/kelola/berita") {
+	if !strings.Contains(string(menusRaw), "/manage/news") {
 		t.Fatalf("warga berizin should melihat menu internal berita: %s", menusRaw)
 	}
 	status, body, _ = env.doJSON(t, http.MethodGet, "/api/v1/berita", nil, headerA)

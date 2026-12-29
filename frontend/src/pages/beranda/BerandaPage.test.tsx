@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { PublicLayout } from '@/components/layout/PublicLayout'
+import { AuthProvider } from '@/lib/AuthProvider'
 
 import { BerandaPage } from './BerandaPage'
 
@@ -60,13 +61,15 @@ function renderLanding() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={['/']}>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route index element={<BerandaPage />} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route index element={<BerandaPage />} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>,
   )
 }
@@ -133,10 +136,10 @@ describe('BerandaPage', () => {
       screen.getByText(/Menjadi lingkungan asrama yang aman, tertib, dan suportif/),
     ).toBeInTheDocument()
     for (const link of screen.getAllByRole('link', { name: 'Masuk' })) {
-      expect(link).toHaveAttribute('href', '/masuk')
+      expect(link).toHaveAttribute('href', '/login')
     }
     for (const link of screen.getAllByRole('link', { name: 'Daftar' })) {
-      expect(link).toHaveAttribute('href', '/daftar')
+      expect(link).toHaveAttribute('href', '/register')
     }
     expect(screen.queryByRole('button', { name: 'Jeda teks berjalan' })).not.toBeInTheDocument()
     expect(screen.getByText('BERITA', { selector: '.sr-only li' })).toBeInTheDocument()
@@ -146,7 +149,7 @@ describe('BerandaPage', () => {
     expect(
       screen
         .getAllByRole('link')
-        .find((link) => link.getAttribute('href') === '/berita/kegiatan-bakti-sosial'),
+        .find((link) => link.getAttribute('href') === '/news/kegiatan-bakti-sosial'),
     ).toBeInTheDocument()
     const cover = screen.getByRole('img', { name: 'Cover berita: Kegiatan Bakti Sosial' })
     expect(cover).toHaveAttribute(

@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { ApiError, apiRequest, resolveApiAssetUrl } from './api-client'
+import {
+  AUTH_UNAUTHORIZED_EVENT,
+  ApiError,
+  apiRequest,
+  resolveApiAssetUrl,
+  setActiveAsramaId,
+} from './api-client'
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -11,6 +17,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  setActiveAsramaId(null)
 })
 
 describe('apiRequest', () => {
@@ -56,6 +63,41 @@ describe('apiRequest', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })))
 
     await expect(apiRequest('/contoh', { method: 'DELETE' })).resolves.toBeUndefined()
+  })
+
+  it('mengirim header X-Asrama-Id dari asrama aktif', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ data: null }))
+    vi.stubGlobal('fetch', fetchMock)
+    setActiveAsramaId('asrama-1')
+
+    await apiRequest('/me/menus')
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit]
+    expect(new Headers(init.headers).get('X-Asrama-Id')).toBe('asrama-1')
+  })
+
+  it('memancarkan event unauthorized untuk 401 non-login', async () => {
+    const listener = vi.fn()
+    window.addEventListener(AUTH_UNAUTHORIZED_EVENT, listener)
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockImplementation(() =>
+          Promise.resolve(
+            jsonResponse({ error: { code: 'UNAUTHORIZED', message: 'Sesi berakhir.' } }, 401),
+          ),
+        ),
+    )
+
+    await expect(apiRequest('/me')).rejects.toBeInstanceOf(ApiError)
+    expect(listener).toHaveBeenCalledTimes(1)
+
+    await expect(
+      apiRequest('/auth/login', { method: 'POST', body: JSON.stringify({}) }),
+    ).rejects.toBeInstanceOf(ApiError)
+    expect(listener).toHaveBeenCalledTimes(1)
+    window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, listener)
   })
 })
 

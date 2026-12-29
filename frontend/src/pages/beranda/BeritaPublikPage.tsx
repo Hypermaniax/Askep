@@ -69,7 +69,7 @@ export function BeritaPublikPage() {
   function buildPageHref(targetPage: number): string {
     const next = new URLSearchParams(searchParams)
     next.set('page', String(targetPage))
-    return `/berita?${next.toString()}`
+    return `/news?${next.toString()}`
   }
 
   return (

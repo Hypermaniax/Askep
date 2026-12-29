@@ -5,6 +5,7 @@ export const whyAsramaItems: {
   title: string
   description: string
   icon: WhyAsramaIcon
+  points?: { label: string; text: string }[]
 }[] = [
   {
     number: '01',
@@ -12,6 +13,11 @@ export const whyAsramaItems: {
     description:
       'Berita terbaru dan agenda kegiatan yang telah terbit dapat dibaca langsung tanpa perlu masuk ke akun.',
     icon: 'newspaper',
+    points: [
+      { label: 'Berita terbaru', text: 'Kabar dan pengumuman asrama selalu diperbarui.' },
+      { label: 'Agenda terbuka', text: 'Jadwal kegiatan tampil lengkap dan mudah dicek.' },
+      { label: 'Tanpa login', text: 'Informasi publik bisa dibaca siapa saja.' },
+    ],
   },
   {
     number: '02',

@@ -12,13 +12,13 @@ function jsonResponse(body: unknown): Response {
   })
 }
 
-function renderPage(initialEntry = '/kegiatan') {
+function renderPage(initialEntry = '/activities') {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={[initialEntry]}>
         <Routes>
-          <Route path="/kegiatan" element={<KegiatanPublikPage />} />
+          <Route path="/activities" element={<KegiatanPublikPage />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,

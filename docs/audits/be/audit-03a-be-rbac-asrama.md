@@ -16,7 +16,7 @@ Setelah task: [task-03a-be](../../tasks/be/task-03a-be-rbac-asrama.md)
 - [x] Aturan bisnis, validasi & isolasi ditegakkan server-side (bukti: test/QA)
 - [x] Role antar-asrama independen; menu mengikuti asrama aktif; `/me/menus` tepat untuk calon warga/pengelola/Super Admin
 - [x] Menu tidak bisa dihapus; grup tanpa izin; `pendaftaran_dibuka`; `pengaturan.pengguna` tidak dapat diberikan ke role asrama
-- [x] Seed menu final 22 daun + 5 grup (termasuk `berita` path `/kelola/berita`); default pengelola punya `berita` view+manage, default warga tidak
+- [x] Seed menu final 22 daun + 5 grup (termasuk `berita` path `/manage/news`); default pengelola punya `berita` view+manage, default warga tidak
 - [x] Test backend + integration terkait lulus; hasil dicatat di Bukti ([testing.md](../../testing.md))
 - [x] Kontrol keamanan relevan lulus; tidak ada temuan kritis ([keamanan-checklist.md](../../keamanan-checklist.md))
 

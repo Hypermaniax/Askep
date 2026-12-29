@@ -21,7 +21,7 @@
 - [ ] 🤖 Halaman Manajemen Asrama: list + form konfigurasi lengkap termasuk toggle `pendaftaran_dibuka`
 - [ ] 🤖 Halaman Manajemen Role & Akses: buat/edit role per asrama, matriks menu daun × aksi (view/manage/import/export), kelola anggota
 - [ ] 🤖 Halaman Manajemen Menu: tampilkan grup + menu daun, toggle tampil/sembunyi (tanpa tombol hapus)
-- [ ] 🤖 Sidebar dari `/me/menus`: grup collapsible (default tertutup kecuali route aktif), grup kosong tersembunyi, menu tersembunyi tidak tampil; menu **Berita** tampil di grup Layanan & Kegiatan untuk pengelola berizin (path `/kelola/berita`, bukan `/berita` publik), tidak tampil untuk warga default
+- [ ] 🤖 Sidebar dari `/me/menus`: grup collapsible (default tertutup kecuali route aktif), grup kosong tersembunyi, menu tersembunyi tidak tampil; menu **Berita** tampil di grup Layanan & Kegiatan untuk pengelola berizin (path `/manage/news`, bukan `/news` publik), tidak tampil untuk warga default
 - [ ] 🤖 Pemilih asrama aktif; user multi-asrama pindah asrama (menu & data ikut); Super Admin dapat memilih "Semua Asrama" untuk tampilan agregat/daftar
 
 - [ ] 👤 Uji alur utama: Super Admin/pengelola membuat asrama → atur role & akses → hide menu → sidebar mengikuti asrama aktif

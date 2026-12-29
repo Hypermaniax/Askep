@@ -19,7 +19,7 @@
 - [ ] 👤 Set variabel/secret environment (bukan di git)
 - [ ] 🤖 Config deploy untuk semua komponen
 - [ ] 🤖 Semua test & build lulus
-- [ ] 👤 Jalankan command `migrate` (GORM AutoMigrate) + smoke alur kritis (termasuk `/`, `/berita`, `/kegiatan` publik tanpa login)
+- [ ] 👤 Jalankan command `migrate` (GORM AutoMigrate) + smoke alur kritis (termasuk `/`, `/news`, `/activities` publik tanpa login)
 
 ## 04.2 Hardening
 

@@ -183,7 +183,7 @@ Menu tidak bisa dihapus (tidak ada endpoint DELETE; seed fixed). Seed awal beris
 - `grup.pengaturan` → `pengaturan.asrama`, `pengaturan.role`, `pengaturan.menu`, `pengaturan.pengguna`
 - `profil` (root)
 
-Aturan grup: izin hanya disimpan di menu daun; grup tersembunyi jika semua anaknya tidak dapat diakses; grup otomatis terbuka jika route aktif ada di dalamnya; `pengaturan.pengguna` khusus Super Admin dan tidak dapat diberikan ke role asrama. Total **22 menu daun + 5 grup**. Menu `berita` berlabel "Berita" berpath `/kelola/berita` (terpisah dari halaman publik `/berita`); default pengelola `can_view` + `can_manage`, default warga tidak diberi menu internal ini (publik membaca lewat landing).
+Aturan grup: izin hanya disimpan di menu daun; grup tersembunyi jika semua anaknya tidak dapat diakses; grup otomatis terbuka jika route aktif ada di dalamnya; `pengaturan.pengguna` khusus Super Admin dan tidak dapat diberikan ke role asrama. Total **22 menu daun + 5 grup**. Menu `berita` berlabel "Berita" berpath `/manage/news` (terpisah dari halaman publik `/news`); default pengelola `can_view` + `can_manage`, default warga tidak diberi menu internal ini (publik membaca lewat landing).
 
 ### `role_menus`
 
@@ -347,7 +347,7 @@ Catatan: unique partial `(tagihan_id) WHERE status = 'pending'`.
 | waktu_selesai | time nullable | |
 | lokasi | varchar(160) nullable | lokasi kegiatan; boleh tampil publik |
 | cover_path | varchar(300) nullable | cover opsional; file privat, disajikan lewat endpoint publik hanya jika `tampil_di_publik=true` |
-| tampil_di_publik | bool | default false; true = kegiatan tampil di landing publik & `/kegiatan` |
+| tampil_di_publik | bool | default false; true = kegiatan tampil di landing publik & `/activities` |
 | created_by | FK users | |
 | created_at, updated_at | timestamptz | |
 
@@ -404,7 +404,7 @@ Unique `(kegiatan_id, user_id)`.
 | id | uuid PK | |
 | asrama_id | FK asramas | label asrama ditampilkan di publik |
 | judul | varchar(180) | |
-| slug | varchar(200) | unik global; dipakai di `/berita/{slug}` |
+| slug | varchar(200) | unik global; dipakai di `/news/{slug}` |
 | ringkasan | varchar(300) nullable | ringkasan kartu berita |
 | isi | text | teks berita; dirender aman (tanpa HTML mentah) |
 | kategori | varchar(60) nullable | mis. kegiatan, pengumuman, prestasi |

@@ -54,7 +54,7 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 - Role / peran: **Super Admin** (global, role terkunci) + role per asrama yang dapat dibuat/diubah (default: Pengelola, Warga). Role antar-asrama **independen**: role default disalin saat asrama dibuat; perubahan izin di satu asrama tidak memengaruhi asrama lain. Nama/slug role unik per asrama, bukan global.
 - Calon warga: akun tanpa role asrama. Aksesnya dibatasi hanya ke **Dashboard (status pendaftaran), Pendaftaran (form/dokumen/status miliknya), dan Profil**. Setelah pendaftaran disetujui, user mendapat role `warga` di asrama yang dipilih. Calon warga bukan role RBAC.
 - Warga: menu default `dashboard`, `keuangan.tagihan` (`can_view`; upload bukti miliknya), `pengumuman`, `absensi_kegiatan` (read-only miliknya), `pelanggaran` (read-only miliknya), `struktur_organisasi` (read-only), `peminjaman_area` (read-only jadwal), `profil`. Pengelola default: menu operasional `can_view` + `can_manage` (termasuk `berita`; kecuali `pengaturan.pengguna`), plus `can_view` pada `audit`; default dapat disesuaikan lewat matriks Role & Akses. Super Admin: semua menu & semua asrama. Menu internal `berita` tidak masuk default warga; warga membaca berita/kegiatan publik lewat landing tanpa login (bisa diberi `can_view` lewat RBAC bila diinginkan).
-- Akses publik (tanpa login): landing `/`, daftar & detail berita `/berita`, `/berita/:slug`, dan agenda `/kegiatan`; hanya konten terbit/publik, tanpa data privat/PII. Landing menampilkan konten dari semua asrama dengan label asrama.
+- Akses publik (tanpa login): landing `/`, daftar & detail berita `/news`, `/news/:slug`, dan agenda `/activities`; hanya konten terbit/publik, tanpa data privat/PII. Landing menampilkan konten dari semua asrama dengan label asrama.
 - Cara daftar & masuk: daftar akun dengan email + password; masuk dengan email + password; sesi JWT di cookie HttpOnly + tabel `sessions` (untuk logout/revoke).
 - Undangan/pengguna: Super Admin dapat membuat/mengatur akun lewat menu **Manajemen Pengguna** (reset password sementara, nonaktifkan/aktifkan, cabut sesi); role dengan izin menu Role & Akses dapat mengelola role dan anggota di asramanya.
 - Struktur RBAC: `roles` (milik asrama; global untuk Super Admin), `menus` (tetap di DB, tidak bisa dihapus, bisa di-hide via `is_active`; punya grup `parent_id` tanpa `path`), `role_menus` (`can_view`, `can_manage`, `can_import`, `can_export`; hanya untuk menu daun), `user_roles` (satu user satu role per asrama; Super Admin `asrama_id` NULL).
@@ -62,7 +62,7 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 - Super Admin: global, role terkunci, akses penuh **lihat & kelola semua data semua asrama**, tanpa perlu `user_roles` per asrama.
 - Struktur Organisasi (jabatan seperti Ketua/Bendahara) adalah data tampilan, **bukan** role akses dan tidak memberi izin sistem.
 - Proteksi: role Super Admin `is_locked` — tidak bisa dihapus/diubah/dicabut; sistem menolak perubahan yang membuat tidak ada lagi user Super Admin aktif. Menu Manajemen Pengguna hanya dapat diakses Super Admin dan tidak dapat diberikan ke role asrama.
-- Grup sidebar (collapsible): **Dashboard**; **Data Asrama** (Pendaftaran, Data Warga, Kamar, Inventaris & Fasilitas, Buku Tamu, Struktur Organisasi); **Keuangan** (Tagihan, Pembayaran); **Layanan & Kegiatan** (Pengumuman, Berita, Absensi Kegiatan, Pengaduan & Kerusakan, Pelanggaran, Peminjaman Area); **Laporan & Audit** (Laporan, Audit); **Pengaturan** (Asrama, Role & Akses, Menu, Manajemen Pengguna); **Profil**. Grup tanpa `path`, izin di item anak, grup tersembunyi jika semua anaknya tidak dapat diakses, dan otomatis terbuka jika route aktif ada di dalamnya. Menu internal `berita` berpath `/kelola/berita` (terpisah dari daftar publik `/berita`).
+- Grup sidebar (collapsible): **Dashboard**; **Data Asrama** (Pendaftaran, Data Warga, Kamar, Inventaris & Fasilitas, Buku Tamu, Struktur Organisasi); **Keuangan** (Tagihan, Pembayaran); **Layanan & Kegiatan** (Pengumuman, Berita, Absensi Kegiatan, Pengaduan & Kerusakan, Pelanggaran, Peminjaman Area); **Laporan & Audit** (Laporan, Audit); **Pengaturan** (Asrama, Role & Akses, Menu, Manajemen Pengguna); **Profil**. Grup tanpa `path`, izin di item anak, grup tersembunyi jika semua anaknya tidak dapat diakses, dan otomatis terbuka jika route aktif ada di dalamnya. Menu internal `berita` berpath `/manage/news` (terpisah dari daftar publik `/news`).
 
 ### 4.2 Modul produk
 
@@ -79,7 +79,7 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 | Absensi kegiatan | Ya | Kegiatan seperti yasinan/pengajian; Hadir/Izin/Sakit/Alpa; warga lihat miliknya (read-only); opsi **tampil di publik** (`tampil_di_publik`, `lokasi`, `cover_path`) untuk agenda landing |
 | Buku tamu | Ya | Nama, no HP, asal, tujuan, warga yang dituju, jam masuk/keluar |
 | Pengumuman | Ya | Per asrama; internal (draft/terbit untuk warga) |
-| Berita publik | Ya | Konten berita per asrama (judul, slug, ringkasan, isi, kategori, cover) dengan publish/unpublish; pengelola & Super Admin; publik baca berita terbit di `/berita` dan detail `/berita/:slug` |
+| Berita publik | Ya | Konten berita per asrama (judul, slug, ringkasan, isi, kategori, cover) dengan publish/unpublish; pengelola & Super Admin; publik baca berita terbit di `/news` dan detail `/news/:slug` |
 | Pengaduan & kerusakan | Ya | Dicatat & dikelola pengelola saja; status, tanggapan, foto opsional |
 | Pelanggaran & tata tertib | Ya | Pengelola mencatat (jenis, tanggal, deskripsi, sanksi); warga lihat miliknya |
 | Struktur organisasi | Ya | Data pengurus per asrama (jabatan, nama, periode, urutan, kontak opsional); bukan RBAC |
@@ -89,7 +89,7 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 | Audit | Ya | Menu read-only; Super Admin semua asrama, role ber-`can_view` hanya asramanya; aksi sensitif tercatat |
 | Manajemen pengguna | Ya | Khusus Super Admin: akun, reset password sementara, nonaktifkan/aktifkan, cabut sesi |
 | Dashboard | Ya | Ringkasan sesuai asrama & izin; Super Admin dapat mode semua asrama |
-| Landing publik | Ya | Halaman `/` tanpa login (header, hero ilustrasi voxel, ribbon/marquee kategori, berita terbaru, kegiatan mendatang, CTA daftar/masuk) + daftar `/berita`, detail `/berita/:slug`, agenda `/kegiatan`; hanya konten terbit dan tanpa PII |
+| Landing publik | Ya | Halaman `/` tanpa login (header, hero ilustrasi voxel, ribbon/marquee kategori, berita terbaru, kegiatan mendatang, CTA daftar/masuk) + daftar `/news`, detail `/news/:slug`, agenda `/activities`; hanya konten terbit dan tanpa PII |
 | Absensi harian, perizinan pulang/keluar, notifikasi WA/email, payment gateway, mobile app | Nanti | Di luar MVP |
 
 ### 4.3 Integrasi eksternal
@@ -126,9 +126,9 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 | Pelanggaran | Pengelola mencatat (warga satu asrama, jenis, tanggal, deskripsi, sanksi opsional); warga hanya dapat melihat miliknya; warga tidak bisa mengubah |
 | Struktur organisasi | Data pengurus per asrama (jabatan, nama, periode, urutan, kontak opsional); tidak terhubung RBAC; pengelola kelola, warga lihat |
 | Peminjaman area | Pengelola mengelola master area & mencatat peminjaman (area, tanggal, jam, peminjam, keperluan, status `dijadwalkan`/`selesai`/`dibatalkan`); warga hanya melihat jadwal; `jam_selesai > jam_mulai`; jadwal bentrok pada area+tanggal yang sama menghasilkan **peringatan** (bukan blokir) dan tetap bisa disimpan setelah konfirmasi |
-| Berita | Per asrama; `slug` unik; pengelola dengan `can_manage` menu `berita` (Super Admin semua asrama); publik hanya melihat `is_published=true` dan `published_at <= sekarang`; tanpa PII/created_by di respons publik; cover hanya lewat endpoint publik konten terbit; menu internal `/kelola/berita` |
+| Berita | Per asrama; `slug` unik; pengelola dengan `can_manage` menu `berita` (Super Admin semua asrama); publik hanya melihat `is_published=true` dan `published_at <= sekarang`; tanpa PII/created_by di respons publik; cover hanya lewat endpoint publik konten terbit; menu internal `/manage/news` |
 | Kegiatan publik | Memakai tabel `kegiatans` existing; `tampil_di_publik` default false (diatur pengelola); publik hanya melihat kegiatan `tampil_di_publik=true` dengan `tanggal >= hari ini` (Asia/Jakarta), tanpa data absensi/created_by; default tidak tampil di publik |
-| Konten publik | Endpoint `/api/v1/public/*` hanya GET, tanpa login/CSRF, rate limit; landing `/`, `/berita`, `/berita/:slug`, `/kegiatan` menampilkan konten terbit dari semua asrama dengan label asrama; tidak pernah membocorkan draft/data privat |
+| Konten publik | Endpoint `/api/v1/public/*` hanya GET, tanpa login/CSRF, rate limit; landing `/`, `/news`, `/news/:slug`, `/activities` menampilkan konten terbit dari semua asrama dengan label asrama; tidak pernah membocorkan draft/data privat |
 | Audit | Read-only, append-only, tanpa edit/hapus; Super Admin melihat semua asrama, role ber-`can_view` hanya asramanya; detail tanpa PII/secret; aksi sensitif dicatat (auth, approval, CRUD data, pindah kamar, keuangan, publikasi berita/kegiatan, import/export, unduh laporan, RBAC/asrama/menu/pengguna); aksi baca biasa tidak dicatat; retensi [TBD] |
 | Manajemen pengguna | Khusus Super Admin; buat akun, reset password ke password sementara yang ditampilkan sekali (revoke semua sesi), nonaktifkan/aktifkan (tidak hard-delete), cabut sesi; tidak dapat menonaktifkan Super Admin aktif terakhir |
 | Hapus data | Master data pakai `is_active`/arsip; dokumen final (pembayaran terverifikasi, absensi, tamu, audit) tidak di-hard-delete |

@@ -39,7 +39,7 @@ Aturan:
 - Halaman di `pages/<domain>/` hanya merakit layout + hook/komponen fitur; tidak fetch langsung.
 - Fitur tidak mengimpor fitur lain secara langsung; kode bersama hanya di `hooks/`, `lib/`, atau `components/ui/` setelah dipakai ≥2 fitur.
 - Komponen fitur tidak memanggil `api.ts` langsung; selalu lewat custom hook.
-- Halaman publik (`/`, `/berita`, `/berita/:slug`, `/kegiatan`) berada di `pages/beranda/` + `features/beranda/`; hanya memanggil endpoint `/public/*` lewat `apiClient`, tanpa aksi admin, dan agregat lintas asrama diberi label asrama.
+- Halaman publik (`/`, `/news`, `/news/:slug`, `/activities`) berada di `pages/beranda/` + `features/beranda/`; hanya memanggil endpoint `/public/*` lewat `apiClient`, tanpa aksi admin, dan agregat lintas asrama diberi label asrama.
 
 ---
 

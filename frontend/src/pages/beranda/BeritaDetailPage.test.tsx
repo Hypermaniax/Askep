@@ -16,9 +16,9 @@ function renderPage(slug = 'judul-aman') {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={[`/berita/${slug}`]}>
+      <MemoryRouter initialEntries={[`/news/${slug}`]}>
         <Routes>
-          <Route path="/berita/:slug" element={<BeritaDetailPage />} />
+          <Route path="/news/:slug" element={<BeritaDetailPage />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -60,7 +60,7 @@ describe('BeritaDetailPage', () => {
     expect(screen.getByText('29 Des 2026')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Kembali ke daftar berita' })).toHaveAttribute(
       'href',
-      '/berita',
+      '/news',
     )
     expect(document.title).toBe('Judul Aman — Askep')
   })
@@ -82,7 +82,7 @@ describe('BeritaDetailPage', () => {
     expect(await screen.findByText('Berita tidak ditemukan')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Kembali ke daftar berita' })).toHaveAttribute(
       'href',
-      '/berita',
+      '/news',
     )
   })
 })

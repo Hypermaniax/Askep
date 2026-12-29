@@ -14,7 +14,7 @@ Setelah task: [task-03a-fe](../../tasks/fe/task-03a-fe-rbac-asrama.md)
 
 - [ ] Mengikuti pola wajib [FE](../../patterns/fe/_contoh-fitur.md) & clean code; lint/format lulus
 - [ ] Semua panggilan API memakai endpoint resmi; sesi mengandalkan cookie; 401/403 ditangani ke login/state tanpa izin
-- [ ] Sidebar pohon grup collapsible & pemilih asrama mengikuti `/me/menus`/keanggotaan; mode Semua Asrama hanya Super Admin; menu Berita mengarah ke `/kelola/berita` dan tidak tampil untuk warga default
+- [ ] Sidebar pohon grup collapsible & pemilih asrama mengikuti `/me/menus`/keanggotaan; mode Semua Asrama hanya Super Admin; menu Berita mengarah ke `/manage/news` dan tidak tampil untuk warga default
 - [ ] Halaman role tidak menampilkan `pengaturan.pengguna` sebagai izin role asrama; role terkunci read-only
 - [ ] Menu/aksi tersembunyi sesuai izin asrama aktif (bukan pengganti penegakan server)
 - [ ] State wajib (loading, kosong, error, sukses, disabled, tanpa izin), aksesibilitas dasar, dan format `id-ID` terpenuhi

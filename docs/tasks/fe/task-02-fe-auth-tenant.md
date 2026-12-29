@@ -12,30 +12,30 @@
 
 ## 1. Integrasi API & state
 
-- [ ] 🤖 Semua data diambil/dikirim lewat API resmi backend 02-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
-- [ ] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
-- [ ] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
+- [x] 🤖 Semua data diambil/dikirim lewat API resmi backend 02-BE (TanStack Query); tanpa data dummy atau aturan bisnis penting di klien
+- [x] 🤖 Guard route/menu sesuai izin dari `/me/menus`; respons 401 → login, 403 → state tanpa izin, error validasi 422 → pesan per field
+- [x] 🤖 Cache di-invalidate setelah mutasi & saat ganti asrama aktif; state loading/kosong/error/sukses/disabled/tanpa izin tersedia
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman daftar, masuk, profil dasar, ganti password dengan validasi dan pesan error yang jelas (login memakai pesan generik)
-- [ ] 🤖 Guard route: belum login → halaman masuk; sesi habis/401 → login; tidak menyimpan token di localStorage
-- [ ] 🤖 Pemilih asrama aktif dari `GET /me/asramas` untuk user multi-asrama; tampilkan identitas Super Admin tanpa pilihan role per asrama
+- [x] 🤖 Halaman daftar, masuk, profil dasar, ganti password dengan validasi dan pesan error yang jelas (login memakai pesan generik)
+- [x] 🤖 Guard route: belum login → halaman masuk; sesi habis/401 → login; tidak menyimpan token di localStorage
+- [x] 🤖 Pemilih asrama aktif dari `GET /me/asramas` untuk user multi-asrama; tampilkan identitas Super Admin tanpa pilihan role per asrama
 
 - [ ] 👤 Uji alur utama: daftar → masuk → buka profil → ganti password → logout
-- [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
+- [x] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, dan akses data UI
 
 ## 3. Akses, state & kualitas
 
-- [ ] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
-- [ ] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
-- [ ] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
+- [x] 🤖 Menu/aksi terlarang tidak dirender untuk izin yang kurang; bukan satu-satunya penegakan (server tetap sumber kebenaran)
+- [x] 🤖 Format tanggal/angka/mata uang locale `id-ID`; keyboard, label input, fokus terlihat, reduced motion dihormati
+- [x] 🤖 Unit/component test (Vitest) + E2E Playwright untuk alur utama modul
 - [ ] 👤 Siapkan akun uji sesuai peran untuk verifikasi UI
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan menyimpan token di localStorage/sessionStorage; andalkan cookie
-- [ ] 🤖 Jangan hardcode aturan izin/peran di UI sebagai pengganti server
+- [x] 🤖 Jangan menyimpan token di localStorage/sessionStorage; andalkan cookie
+- [x] 🤖 Jangan hardcode aturan izin/peran di UI sebagai pengganti server
 
 ---
 

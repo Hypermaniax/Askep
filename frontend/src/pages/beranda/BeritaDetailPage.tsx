@@ -39,7 +39,7 @@ export function BeritaDetailPage() {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink render={<Link to="/berita" />}>Berita</BreadcrumbLink>
+            <BreadcrumbLink render={<Link to="/news" />}>Berita</BreadcrumbLink>
           </BreadcrumbItem>
           {data ? (
             <>
@@ -67,7 +67,7 @@ export function BeritaDetailPage() {
           description="Berita tidak tersedia atau belum diterbitkan."
           icon={<Newspaper className="size-5" aria-hidden="true" />}
           action={
-            <ButtonLink variant="neutral" to="/berita">
+            <ButtonLink variant="neutral" to="/news">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Kembali ke daftar berita
             </ButtonLink>
@@ -128,7 +128,7 @@ export function BeritaDetailPage() {
           </div>
 
           <div>
-            <ButtonLink variant="neutral" to="/berita">
+            <ButtonLink variant="neutral" to="/news">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Kembali ke daftar berita
             </ButtonLink>

@@ -20,7 +20,7 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-00](./task-00-setup-env.md) | Env + tools | [audit-00](../audits/audit-00.md) | Pass |
 | [task-01](./task-01-scaffold.md) | Scaffold | [audit-01](../audits/audit-01.md) | Pass |
 | [task-02-be](./be/task-02-be-auth-tenant.md) | Backend: auth + role dasar + isolasi asrama | [audit-02-be](../audits/be/audit-02-be-auth-tenant.md) | Pass |
-| [task-02-fe](./fe/task-02-fe-auth-tenant.md) | Frontend: auth + profil | [audit-02-fe](../audits/fe/audit-02-fe-auth-tenant.md) | Pending |
+| [task-02-fe](./fe/task-02-fe-auth-tenant.md) | Frontend: auth + profil | [audit-02-fe](../audits/fe/audit-02-fe-auth-tenant.md) | Dikerjakan |
 | [task-03a-be](./be/task-03a-be-rbac-asrama.md) | Backend: asrama, menu, role & akses | [audit-03a-be](../audits/be/audit-03a-be-rbac-asrama.md) | Pass |
 | [task-03a-fe](./fe/task-03a-fe-rbac-asrama.md) | Frontend: manajemen asrama/menu/role & sidebar | [audit-03a-fe](../audits/fe/audit-03a-fe-rbac-asrama.md) | Pending |
 | [task-03b-be](./be/task-03b-be-pendaftaran.md) | Backend: pendaftaran warga | [audit-03b-be](../audits/be/audit-03b-be-pendaftaran.md) | Pass |
@@ -54,7 +54,7 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-03p-be](./be/task-03p-be-peminjaman-area.md) | Backend: peminjaman area | [audit-03p-be](../audits/be/audit-03p-be-peminjaman-area.md) | Pass |
 | [task-03p-fe](./fe/task-03p-fe-peminjaman-area.md) | Frontend: peminjaman area | [audit-03p-fe](../audits/fe/audit-03p-fe-peminjaman-area.md) | Pending |
 | [task-03q-be](./be/task-03q-be-berita.md) | Backend: berita publik per asrama | [audit-03q-be](../audits/be/audit-03q-be-berita.md) | Dikerjakan |
-| [task-03q-fe](./fe/task-03q-fe-berita.md) | Frontend: kelola berita (`/kelola/berita`) | [audit-03q-fe](../audits/fe/audit-03q-fe-berita.md) | Pending |
+| [task-03q-fe](./fe/task-03q-fe-berita.md) | Frontend: kelola berita (`/manage/news`) | [audit-03q-fe](../audits/fe/audit-03q-fe-berita.md) | Pending |
 | [task-03r-fe](./fe/task-03r-fe-beranda-publik.md) | Frontend: landing publik, berita & agenda | [audit-03r-fe](../audits/fe/audit-03r-fe-beranda-publik.md) | Dikerjakan |
 | [task-04](./task-04-deploy.md) | Staging → production | [audit-04](../audits/audit-04.md) | Pending |
 

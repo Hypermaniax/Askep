@@ -23,7 +23,7 @@ export function BeritaCard({
 
   return (
     <Link
-      to={`/berita/${berita.slug}`}
+      to={`/news/${berita.slug}`}
       className="group block h-full rounded-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Card className="h-full gap-0 overflow-hidden py-0 transition-[transform,box-shadow] duration-150 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0_#111111] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">

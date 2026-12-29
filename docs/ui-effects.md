@@ -21,13 +21,15 @@ Catat hanya efek yang benar-benar dipakai. Kosongkan dengan `[N/A]` jika tidak p
 | Transisi default shadcn/ui (dialog, dropdown, toast) | Semua komponen shadcn/ui | default library | dipakai |
 | Marquee / ribbon | Landing publik `/` saja (label kategori statis) | loop lambat ±30–40 detik; duplikasi konten dekoratif `aria-hidden`; tombol pause/stop terlihat; `prefers-reduced-motion: reduce` → statis; tanpa library tambahan | dipakai (khusus landing) |
 | Hover lift | Tombol/card clickable di desktop (`@media (hover: hover)`) | angkat 2px + hard shadow bertambah; 120–160ms ease-out; tanpa gerak di touch/reduced motion | dipakai |
+| Sticker tile hover | Tile poster bento landing "Kenapa memilih asrama?" dan kartu sticker halaman login/register | Desktop `hover: hover` + `min-width: 1024px`; tile miring ±0.6deg → lurus, naik 3px, shadow menguat ke `6px 6px 0 #111111`; 150ms ease-out; tanpa gerak di touch/reduced motion | dipakai |
+| Scroll reveal | Grid "Kenapa memilih asrama?" di landing | fade + slide 12px; 360ms cubic-bezier(0.16, 1, 0.3, 1); stagger 40ms/tile (maks 4 tile, total ≤480ms); sekali saat masuk viewport via `IntersectionObserver` (threshold 0.15); fallback langsung tampil; reduced motion instan | dipakai |
 | Press scale | Tombol/aksi | scale 0.97; 100–150ms; tanpa scale di reduced motion | dipakai |
 | Rolling numbers | Stat card dashboard | 600ms ease-out; `tabular-nums`; sekali saat data tampil; reduced motion → angka final langsung | dipakai |
-| Efek kustom lain (shared element, stagger, parallax, dll) | — | — | [N/A] — tidak dipakai di MVP |
+| Efek kustom lain (shared element, parallax, dll) | — | — | [N/A] — selain scroll reveal landing dan sticker tile hover |
 
 Catatan: tidak ada library animasi tambahan (CSS/Tailwind + komponen shadcn/ui); hormati `prefers-reduced-motion` sesuai §6 (komponen shadcn/ui/Radix sudah menangani reduced motion untuk animasi default; verifikasi saat QA). Marquee wajib memiliki kontrol pause/stop (WCAG 2.2.2) dan tidak boleh memuat satu-satunya informasi penting.
 
-Mode: **halus, fungsional, editorial-arcade** — transisi default library di area admin; aksen arcade (marquee, hover lift, rolling numbers) terbatas sesuai tabel di atas. Mode kustom: pakai token di [ui-style.md](./ui-style.md) §2 dan parameter di dokumen ini.
+Mode: **halus, fungsional, editorial-arcade** — transisi default library di area admin; aksen arcade (marquee, hover lift, rolling numbers) terbatas sesuai tabel di atas. Dialog login/register memakai komponen shadcn/ui `Dialog` (overlay fade + panel zoom/fade default library, reduced motion mengikuti komponen), tanpa loop/marquee; hanya hover lift tombol/link, press scale, dan sticker tile hover; pola checkerboard `auth-checker` statis. Ilustrasi auth memakai SVG statis (tanpa Three.js). Mode kustom: pakai token di [ui-style.md](./ui-style.md) §2 dan parameter di dokumen ini.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Peran dokumen:** Instruksi kerja task frontend. Bukan bukti lulus.
 
-**Tujuan:** Halaman kelola Berita internal (`/kelola/berita`) untuk pengelola/Super Admin: list, filter, form tambah/edit, cover opsional, publish/unpublish, hapus dengan konfirmasi; custom hooks sesuai pola FE.  
+**Tujuan:** Halaman kelola Berita internal (`/manage/news`) untuk pengelola/Super Admin: list, filter, form tambah/edit, cover opsional, publish/unpublish, hapus dengan konfirmasi; custom hooks sesuai pola FE.  
 **Audit:** [`audit-03q-fe-berita.md`](../../audits/fe/audit-03q-fe-berita.md)  
 **Prasyarat:** task-03q-be · task-03a-fe  
 **Path:** `frontend/src/features/berita/`, `frontend/src/pages/berita/`  
@@ -19,12 +19,12 @@
 
 ## 2. Antarmuka & alur
 
-- [ ] 🤖 Halaman `/kelola/berita`: daftar berita (judul, kategori, status draft/terbit, tanggal, asrama), pencarian/filter/pagination; aksi sesuai `can_manage`
+- [ ] 🤖 Halaman `/manage/news`: daftar berita (judul, kategori, status draft/terbit, tanggal, asrama), pencarian/filter/pagination; aksi sesuai `can_manage`
 - [ ] 🤖 Form tambah/edit: judul, slug (otomatis + validasi unik), ringkasan, isi teks aman, kategori, cover opsional dengan preview/validasi ukuran/format; field wajib & error 422 tampil per field
 - [ ] 🤖 Aksi publish/unpublish dengan status jelas; hapus dengan konfirmasi (konfirmasi juga menghapus cover); Super Admin aksi tulis memilih asrama tujuan
-- [ ] 🤖 Warga default tidak melihat menu/route `/kelola/berita`; jika diberi `can_view` lewat RBAC hanya bisa membaca daftar/detail internal (tanpa aksi kelola)
+- [ ] 🤖 Warga default tidak melihat menu/route `/manage/news`; jika diberi `can_view` lewat RBAC hanya bisa membaca daftar/detail internal (tanpa aksi kelola)
 
-- [ ] 👤 Uji alur utama: pengelola buat berita + cover → publish → ubah → unpublish → hapus; warga tanpa izin tidak bisa mengakses `/kelola/berita`
+- [ ] 👤 Uji alur utama: pengelola buat berita + cover → publish → ubah → unpublish → hapus; warga tanpa izin tidak bisa mengakses `/manage/news`
 - [ ] 🤖 Cek [keamanan-checklist.md](../../keamanan-checklist.md) untuk output escaping, penyimpanan sesi, akses data UI, dan file privat
 
 ## 3. Akses, state & kualitas
@@ -36,9 +36,9 @@
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan membuat halaman publik `/berita` di task ini (halaman publik dikerjakan di task 03r-FE); jangan memakai endpoint publik untuk daftar kelola internal
+- [ ] 🤖 Jangan membuat halaman publik `/news` di task ini (halaman publik dikerjakan di task 03r-FE); jangan memakai endpoint publik untuk daftar kelola internal
 - [ ] 🤖 Jangan menampilkan aksi kelola untuk warga; jangan render HTML mentah dari API; jangan menyimpan token di localStorage
 
 ---
 
-**Done ketika:** Halaman `/kelola/berita` berjalan dengan custom hooks, izin/asrama aktif, CRUD + cover + publish/unpublish + hapus konfirmasi, state lengkap, dan test lulus.
+**Done ketika:** Halaman `/manage/news` berjalan dengan custom hooks, izin/asrama aktif, CRUD + cover + publish/unpublish + hapus konfirmasi, state lengkap, dan test lulus.

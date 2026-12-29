@@ -45,8 +45,8 @@ Checklist per task tetap di [`audits/`](./audits/README.md). QA ini hanya memver
 | Kegiatan & Absensi | Ya | Ya | Ya | Hapus kegiatan (konfirmasi) | Warga: read-only miliknya; landing publik hanya jika `tampil_di_publik` (mendatang) | Belum |
 | Buku Tamu | Ya | Ya | Ya (jam keluar/catatan) | — | — | Belum |
 | Pengumuman | Ya | Ya | Ya | Draft/unpublish | Warga di asrama | Belum |
-| Berita (kelola) | Ya (pengelola) | Ya | Ya | Hapus dengan konfirmasi / publish-unpublish | Publik: hanya berita terbit di `/berita` & detail; pengelola: menu internal `/kelola/berita` | Belum |
-| Landing Publik | — (baca) | — | — | — | `/`, `/berita`, `/berita/:slug`, `/kegiatan` (tanpa login) | Belum |
+| Berita (kelola) | Ya (pengelola) | Ya | Ya | Hapus dengan konfirmasi / publish-unpublish | Publik: hanya berita terbit di `/news` & detail; pengelola: menu internal `/manage/news` | Belum |
+| Landing Publik | — (baca) | — | — | — | `/`, `/news`, `/news/:slug`, `/activities` (tanpa login) | Belum |
 | Pengaduan & Kerusakan | Ya (pengelola) | Ya (pengelola) | Ya (status/tanggapan) | — (status `ditolak`) | — | Belum |
 | Pelanggaran | Ya (pengelola semua; warga miliknya) | Ya (pengelola) | Ya (pengelola) | Hapus terbatas (konfirmasi) | Warga: miliknya | Belum |
 | Struktur Organisasi | Ya | Ya (pengelola) | Ya | Hapus (konfirmasi) | Warga asrama | Belum |
@@ -62,30 +62,30 @@ Checklist per task tetap di [`audits/`](./audits/README.md). QA ini hanya memver
 | Route / alur | Peran yang boleh akses | Hasil diharapkan | Status |
 |--------------|------------------------|------------------|--------|
 | `/` | Publik (tanpa login) | Landing: header, hero ilustrasi voxel, ribbon/marquee kategori (dapat dijeda), berita terbaru, kegiatan mendatang dari semua asrama berlabel asrama, CTA daftar/masuk; jika sudah login tombol "Ke Dashboard" | Belum |
-| `/berita`, `/berita/:slug` | Publik | Daftar berita terbit + detail berita terbit (slug); draft/tidak ada → state tidak ditemukan; tanpa PII | Belum |
-| `/kegiatan` | Publik | Agenda kegiatan mendatang (`tampil_di_publik=true`, tanggal >= hari ini) dari semua asrama berlabel asrama; tanpa data absensi | Belum |
-| `/daftar`, `/login` | Publik | Daftar akun & masuk; redirect ke dashboard / pilih asrama | Belum |
+| `/news`, `/news/:slug` | Publik | Daftar berita terbit + detail berita terbit (slug); draft/tidak ada → state tidak ditemukan; tanpa PII | Belum |
+| `/activities` | Publik | Agenda kegiatan mendatang (`tampil_di_publik=true`, tanggal >= hari ini) dari semua asrama berlabel asrama; tanpa data absensi | Belum |
+| `/register`, `/login` | Publik | Dialog auth (buka dari halaman publik/direct URL), daftar akun & masuk, toggle lihat password, redirect ke dashboard / pilih asrama | Belum |
 | `/dashboard` | Calon warga (status); user sesuai izin menu; Super Admin semua asrama | Ringkasan sesuai asrama aktif & izin; mode semua asrama untuk Super Admin | Belum |
-| `/pendaftaran` | Calon warga (form & status miliknya); pengelola (daftar & approve/reject) | Pilih asrama yang buka pendaftaran; boleh ganti saat pending; approve/reject | Belum |
-| `/data-warga` | Izin menu `data_warga` | List/filter, detail, penempatan kamar, pindah kamar + alasan, check-out, import/export (izin) | Belum |
-| `/kamar` | Izin menu `kamar` | CRUD kamar, kapasitas & penghuni, pindah kamar | Belum |
-| `/inventaris` | Izin menu `inventaris` | CRUD inventaris per kamar/fasilitas umum, import/export (izin) | Belum |
-| `/buku-tamu` | Izin menu `buku_tamu` | Catat tamu masuk/keluar | Belum |
-| `/struktur-organisasi` | Izin menu `struktur_organisasi`; warga read-only | Data pengurus per asrama (bukan RBAC) | Belum |
-| `/keuangan/tagihan`, `/keuangan/pembayaran` | Warga (tagihan sendiri); pengelola (izin menu keuangan) | Tagihan, upload bukti, verifikasi/tolak | Belum |
-| `/absensi-kegiatan` | Izin menu `absensi_kegiatan`; warga read-only miliknya | Kegiatan + tandai kehadiran + rekap; toggle `tampil_di_publik`, lokasi, cover opsional; warga lihat kehadiran sendiri | Belum |
-| `/pengumuman` | Izin menu `pengumuman` (kelola); warga (baca) | Draft/terbit per asrama | Belum |
-| `/kelola/berita` | Izin menu `berita` (`can_manage` pengelola; Super Admin semua asrama) | CRUD berita per asrama, cover opsional, publish/unpublish, hapus konfirmasi; terpisah dari halaman publik `/berita` | Belum |
-| `/pengaduan` | Izin menu `pengaduan` (pengelola saja) | CRUD pengaduan/kerusakan, status, tanggapan, foto | Belum |
-| `/pelanggaran` | Pengelola (izin menu); warga (read-only miliknya) | Catat pelanggaran; warga lihat miliknya | Belum |
-| `/peminjaman-area` | Pengelola (izin menu); warga (read-only jadwal) | Master area + jadwal peminjaman + peringatan bentrok | Belum |
-| `/laporan` | Izin menu `laporan` + `can_export`; Super Admin pilih asrama/semua | Unduh Excel/CSV/PDF per asrama | Belum |
+| `/registrations` | Calon warga (form & status miliknya); pengelola (daftar & approve/reject) | Pilih asrama yang buka pendaftaran; boleh ganti saat pending; approve/reject | Belum |
+| `/residents` | Izin menu `data_warga` | List/filter, detail, penempatan kamar, pindah kamar + alasan, check-out, import/export (izin) | Belum |
+| `/rooms` | Izin menu `kamar` | CRUD kamar, kapasitas & penghuni, pindah kamar | Belum |
+| `/inventory` | Izin menu `inventaris` | CRUD inventaris per kamar/fasilitas umum, import/export (izin) | Belum |
+| `/guest-book` | Izin menu `buku_tamu` | Catat tamu masuk/keluar | Belum |
+| `/organization` | Izin menu `struktur_organisasi`; warga read-only | Data pengurus per asrama (bukan RBAC) | Belum |
+| `/finance/bills`, `/finance/payments` | Warga (tagihan sendiri); pengelola (izin menu keuangan) | Tagihan, upload bukti, verifikasi/tolak | Belum |
+| `/activity-attendance` | Izin menu `absensi_kegiatan`; warga read-only miliknya | Kegiatan + tandai kehadiran + rekap; toggle `tampil_di_publik`, lokasi, cover opsional; warga lihat kehadiran sendiri | Belum |
+| `/announcements` | Izin menu `pengumuman` (kelola); warga (baca) | Draft/terbit per asrama | Belum |
+| `/manage/news` | Izin menu `berita` (`can_manage` pengelola; Super Admin semua asrama) | CRUD berita per asrama, cover opsional, publish/unpublish, hapus konfirmasi; terpisah dari halaman publik `/news` | Belum |
+| `/complaints` | Izin menu `pengaduan` (pengelola saja) | CRUD pengaduan/kerusakan, status, tanggapan, foto | Belum |
+| `/violations` | Pengelola (izin menu); warga (read-only miliknya) | Catat pelanggaran; warga lihat miliknya | Belum |
+| `/area-bookings` | Pengelola (izin menu); warga (read-only jadwal) | Master area + jadwal peminjaman + peringatan bentrok | Belum |
+| `/reports` | Izin menu `laporan` + `can_export`; Super Admin pilih asrama/semua | Unduh Excel/CSV/PDF per asrama | Belum |
 | `/audit` | Super Admin; role `can_view` menu `audit` (asramanya) | Daftar audit read-only + filter | Belum |
-| `/pengaturan/asrama` | Izin menu `pengaturan.asrama` / Super Admin | CRUD asrama + konfigurasi (termasuk `pendaftaran_dibuka`) | Belum |
-| `/pengaturan/role` | Izin menu `pengaturan.role` / Super Admin | Role per asrama, matriks akses, anggota | Belum |
-| `/pengaturan/menu` | Izin menu `pengaturan.menu` / Super Admin | Hide/show menu & grup | Belum |
-| `/pengaturan/pengguna` | Super Admin saja | Manajemen akun, reset password sementara, nonaktif/aktif, cabut sesi | Belum |
-| `/profil` | Semua user login | Profil, ganti password | Belum |
+| `/settings/dormitories` | Izin menu `pengaturan.asrama` / Super Admin | CRUD asrama + konfigurasi (termasuk `pendaftaran_dibuka`) | Belum |
+| `/settings/roles` | Izin menu `pengaturan.role` / Super Admin | Role per asrama, matriks akses, anggota | Belum |
+| `/settings/menus` | Izin menu `pengaturan.menu` / Super Admin | Hide/show menu & grup | Belum |
+| `/settings/users` | Super Admin saja | Manajemen akun, reset password sementara, nonaktif/aktif, cabut sesi | Belum |
+| `/profile` | Semua user login | Profil, ganti password | Belum |
 
 ---
 
@@ -95,7 +95,7 @@ Checklist per task tetap di [`audits/`](./audits/README.md). QA ini hanya memver
 - [ ] Sidebar bergrup (Data Asrama, Keuangan, Layanan & Kegiatan, Laporan & Audit, Pengaturan) bisa di-collapse; grup kosong tersembunyi; grup route aktif otomatis terbuka; Dashboard & Profil berdiri sendiri; menu **Berita** tampil di grup Layanan & Kegiatan untuk pengelola yang berizin.
 - [ ] Tema kustom konsisten: latar krem, primary biru, highlight kuning, border ink, hard shadow, radius `0.25rem`, font Silkscreen hanya untuk display/label HUD/angka stat, body/tabel/form/sidebar memakai Plus Jakarta Sans; tidak ada marquee di area admin/tabel.
 - [ ] Landing publik: marquee/ribbon hanya di `/`, punya kontrol pause/stop, menghormati reduced motion, teks penting tetap terbaca tanpa animasi; ilustrasi voxel/trek/checkerboard tidak mengganggu CTA di mobile.
-- [ ] Rute publik `/`, `/berita`, `/berita/:slug`, `/kegiatan` dapat dibuka tanpa login; menu internal `/kelola/berita` tetap terproteksi dan menolak pengguna tanpa izin.
+- [ ] Rute publik `/`, `/news`, `/news/:slug`, `/activities` dapat dibuka tanpa login; menu internal `/manage/news` tetap terproteksi dan menolak pengguna tanpa izin.
 - [ ] Landing menampilkan berita & kegiatan terbit dari semua asrama dengan label asrama; tidak ada nama/email pembuat, absensi, draft, atau PII lain di respons/tampilan publik.
 - [ ] Berita draft/tidak terbit dan kegiatan `tampil_di_publik=false` tidak muncul di landing; akses langsung detail berita draft → tidak ditemukan; publikasi berita/kegiatan memakai toggle yang jelas dan mengikuti izin.
 - [ ] Warga default tidak melihat menu internal Berita; warga tetap dapat membaca berita/kegiatan publik lewat landing tanpa login.
@@ -118,7 +118,7 @@ Checklist per task tetap di [`audits/`](./audits/README.md). QA ini hanya memver
 - [ ] State loading, kosong, error, dan tanpa izin tampil sesuai [ui-style.md](./ui-style.md) §4.
 - [ ] Efek animasi tidak menghambat input; final state benar; reduced motion dihormati ([ui-effects.md](./ui-effects.md) §6).
 - [ ] Bisa dipakai dengan keyboard, fokus terlihat, input berlabel sesuai [ui-style.md](./ui-style.md) §6.
-- [ ] Halaman publik web (`/`, `/berita`, `/berita/:slug`, `/kegiatan`): title, description, dan pratinjau berbagi sesuai; hanya konten terbit; tanpa login.
+- [ ] Halaman publik web (`/`, `/news`, `/news/:slug`, `/activities`): title, description, dan pratinjau berbagi sesuai; hanya konten terbit; tanpa login.
 - [ ] Kegiatan mendatang di landing diurutkan sesuai tanggal dan mengikuti zona Asia/Jakarta; kegiatan lampau tidak tampil di publik pada MVP.
 - [ ] Tombol Import/Export Excel hanya muncul di Data Warga & Inventaris jika izin tersedia; akses langsung tanpa izin menampilkan tanpa izin.
 - [ ] Import Excel dengan error menampilkan daftar error per baris dan tidak menambah data.

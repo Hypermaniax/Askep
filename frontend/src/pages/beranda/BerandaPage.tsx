@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 import { Badge } from '@/components/ui/badge'
 import { ButtonLink } from '@/components/ui/button-link'
@@ -14,6 +14,8 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 const ribbonItems = ['BERITA', 'KEGIATAN', 'PENDAFTARAN', 'ASRAMA PUTRA', 'ASRAMA PUTRI']
 
 export function BerandaPage() {
+  const location = useLocation()
+  const authLinkState = { backgroundLocation: location }
   usePageMeta({
     title: 'Askep — Manajemen Asrama Kepulauan Riau',
     description:
@@ -47,8 +49,8 @@ export function BerandaPage() {
               kegiatan, dan informasi asrama dalam satu tempat.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <ButtonLink to="/berita">Lihat Berita</ButtonLink>
-              <ButtonLink variant="neutral" to="/kegiatan">
+              <ButtonLink to="/news">Lihat Berita</ButtonLink>
+              <ButtonLink variant="neutral" to="/activities">
                 Agenda Kegiatan
               </ButtonLink>
               <a
@@ -68,7 +70,7 @@ export function BerandaPage() {
         <nav aria-label="Akses cepat" className="relative z-10 border-t-2 border-border bg-card">
           <div className="grid w-full sm:grid-cols-3">
             <Link
-              to="/berita"
+              to="/news"
               className="group flex flex-col gap-1 border-b-2 border-border px-4 py-4 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:border-r-2 sm:border-b-0 sm:px-6"
             >
               <span className="font-display text-[10px] tracking-[0.18em] text-primary uppercase">
@@ -77,7 +79,7 @@ export function BerandaPage() {
               <span className="text-sm font-bold group-hover:underline">Berita asrama terbaru</span>
             </Link>
             <Link
-              to="/kegiatan"
+              to="/activities"
               className="group flex flex-col gap-1 border-b-2 border-border px-4 py-4 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:border-r-2 sm:border-b-0 sm:px-6"
             >
               <span className="font-display text-[10px] tracking-[0.18em] text-primary uppercase">
@@ -88,7 +90,8 @@ export function BerandaPage() {
               </span>
             </Link>
             <Link
-              to="/daftar"
+              to="/register"
+              state={authLinkState}
               className="group flex flex-col gap-1 px-4 py-4 outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-6"
             >
               <span className="font-display text-[10px] tracking-[0.18em] text-primary uppercase">
@@ -133,8 +136,10 @@ export function BerandaPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink to="/daftar">Daftar Sekarang</ButtonLink>
-              <ButtonLink variant="neutral" to="/masuk">
+              <ButtonLink to="/register" state={authLinkState}>
+                Daftar Sekarang
+              </ButtonLink>
+              <ButtonLink variant="neutral" to="/login" state={authLinkState}>
                 Masuk
               </ButtonLink>
             </div>

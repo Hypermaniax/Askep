@@ -105,7 +105,7 @@ Batas dokumen: kontrol keamanan teknis ada di sini; perilaku yang terlihat di UI
 - [ ] Struktur organisasi tidak memberi izin RBAC; warga hanya read-only
 - [ ] Peminjaman area: warga hanya read-only; deteksi bentrok dilakukan server (peringatan) bukan pengganti otorisasi
 - [ ] Endpoint publik hanya GET, rate limit, dan teruji tidak membocorkan berita draft/kegiatan non-publik/cover privat; halaman publik tidak memuat token atau data internal
-- [ ] Menu internal Berita (`/kelola/berita`) terlindungi auth + izin `berita`; rute publik `/berita` tidak membuka aksi kelola
+- [ ] Menu internal Berita (`/manage/news`) terlindungi auth + izin `berita`; rute publik `/news` tidak membuka aksi kelola
 
 ---
 

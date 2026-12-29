@@ -1,5 +1,19 @@
 const DEFAULT_API_BASE_URL = 'http://localhost:8080/api/v1'
 
+export const AUTH_UNAUTHORIZED_EVENT = 'askep:unauthorized'
+export const AUTH_SESSION_CLEARED_EVENT = 'askep:session-cleared'
+export const AUTH_SESSION_ESTABLISHED_EVENT = 'askep:session-established'
+
+let activeAsramaId: string | null = null
+
+export function setActiveAsramaId(value: string | null) {
+  activeAsramaId = value
+}
+
+export function getActiveAsramaId(): string | null {
+  return activeAsramaId
+}
+
 export type ApiErrorDetail = {
   field: string
   message: string
@@ -72,6 +86,10 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     headers.set('Content-Type', 'application/json')
   }
 
+  if (activeAsramaId && !headers.has('X-Asrama-Id')) {
+    headers.set('X-Asrama-Id', activeAsramaId)
+  }
+
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
   const response = await fetch(`${getBaseUrl()}${normalizedPath}`, {
     ...init,
@@ -79,6 +97,15 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
     headers,
   })
   const payload = await readPayload(response)
+
+  if (
+    response.status === 401 &&
+    normalizedPath !== '/auth/login' &&
+    normalizedPath !== '/auth/register' &&
+    typeof window !== 'undefined'
+  ) {
+    window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT))
+  }
 
   if (!response.ok) {
     const envelope = payload as ErrorEnvelope | null
@@ -101,6 +128,20 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
 export const apiClient = {
   get<T>(path: string, init?: RequestInit): Promise<T> {
     return apiRequest<T>(path, { ...init, method: 'GET' })
+  },
+  post<T>(path: string, body?: unknown, init?: RequestInit): Promise<T> {
+    return apiRequest<T>(path, {
+      ...init,
+      method: 'POST',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  },
+  patch<T>(path: string, body?: unknown, init?: RequestInit): Promise<T> {
+    return apiRequest<T>(path, {
+      ...init,
+      method: 'PATCH',
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
   },
   request: apiRequest,
 }

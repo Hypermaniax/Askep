@@ -29,7 +29,7 @@ export function BeritaSection({ limit = 3 }: { limit?: number }) {
             Berita Terbaru
           </h2>
         </div>
-        <ButtonLink variant="neutral" size="sm" to="/berita">
+        <ButtonLink variant="neutral" size="sm" to="/news">
           Lihat semua berita
           <ArrowRight className="size-4" aria-hidden="true" />
         </ButtonLink>

@@ -29,7 +29,7 @@ export function KegiatanSection({ limit = 3 }: { limit?: number }) {
             Kegiatan Mendatang
           </h2>
         </div>
-        <ButtonLink variant="neutral" size="sm" to="/kegiatan">
+        <ButtonLink variant="neutral" size="sm" to="/activities">
           Lihat agenda
           <ArrowRight className="size-4" aria-hidden="true" />
         </ButtonLink>

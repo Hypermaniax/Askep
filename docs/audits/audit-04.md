@@ -7,7 +7,7 @@
 
 ## 👤 Anda
 
-- [ ] Staging: alur bisnis kritis lulus smoke test; halaman publik `/`, `/berita`, `/kegiatan` dapat diakses tanpa login dan hanya menampilkan konten terbit
+- [ ] Staging: alur bisnis kritis lulus smoke test; halaman publik `/`, `/news`, `/activities` dapat diakses tanpa login dan hanya menampilkan konten terbit
 - [ ] Secret tidak ada di repo
 - [ ] Backup / restore plan ada
 - [ ] QA manual fitur MVP lulus

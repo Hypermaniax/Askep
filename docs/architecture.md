@@ -24,7 +24,7 @@ Pengingat struktur dan batas tanggung jawab. Dokumen ini mengikat implementasi.
 6. **Jangan membuat abstraksi sebelum ada dua pemakai nyata.**
 7. **Data per asrama:** semua query domain difilter `asrama_id` dari konteks asrama aktif yang terverifikasi; pengecekan izin RBAC per menu di server. Super Admin global boleh melihat & mengelola semua asrama; mode "Semua Asrama" hanya untuk baca agregat/daftar, aksi tulis memilih asrama.
 8. **Audit append-only:** aksi sensitif dicatat lewat satu helper audit; tidak ada endpoint ubah/hapus audit.
-9. **Konten publik lewat jalur publik:** landing `/`, `/berita`, `/berita/:slug`, `/kegiatan` hanya memanggil `GET /api/v1/public/*` (tanpa auth/CSRF, rate limit); hanya konten terbit/`tampil_di_publik`, lintas asrama dengan label asrama, tanpa PII. Endpoint internal tidak boleh dipakai halaman publik.
+9. **Konten publik lewat jalur publik:** landing `/`, `/news`, `/news/:slug`, `/activities` hanya memanggil `GET /api/v1/public/*` (tanpa auth/CSRF, rate limit); hanya konten terbit/`tampil_di_publik`, lintas asrama dengan label asrama, tanpa PII. Endpoint internal tidak boleh dipakai halaman publik.
 
 ---
 
@@ -65,7 +65,7 @@ Pengingat struktur dan batas tanggung jawab. Dokumen ini mengikat implementasi.
 | laporan | Rekap & ekspor Excel/CSV/PDF (penghuni, keuangan, inventaris, absensi, tamu) | modul domain lain (read), rbac, export, audit |
 | impor | Import & export Excel warga & inventaris berbasis izin | warga, inventaris, rbac, export, audit |
 | dashboard | Ringkasan angka sesuai asrama & izin; mode semua asrama untuk Super Admin | modul domain lain (read) |
-| beranda publik (FE) | Landing `/` + `/berita`, `/berita/:slug`, `/kegiatan`; hanya memakai endpoint `/public/*` dan komponen publik | berita (public API), kegiatan (public API) |
+| beranda publik (FE) | Landing `/` + `/news`, `/news/:slug`, `/activities`; hanya memakai endpoint `/public/*` dan komponen publik | berita (public API), kegiatan (public API) |
 
 ---
 
@@ -85,7 +85,7 @@ frontend (React SPA)
    │                ├── scheduler (in-process, tagihan)
    │                └── audit helper → audit_logs
    │
-   └── halaman publik `/`, `/berita`, `/berita/:slug`, `/kegiatan`: GET /api/v1/public/* (tanpa login)
+   └── halaman publik `/`, `/news`, `/news/:slug`, `/activities`: GET /api/v1/public/* (tanpa login)
           ▼
        middleware rate-limit publik
           ▼
@@ -133,7 +133,7 @@ frontend/.env.example
 
 **Pola wajib:** implementasi BE mengikuti [patterns/be/_contoh-modul-domain.md](./patterns/be/_contoh-modul-domain.md); implementasi FE mengikuti [patterns/fe/_contoh-fitur.md](./patterns/fe/_contoh-fitur.md). Custom hooks FE (`use<Domain>List/Detail/Form/Actions`) wajib ada per fitur; halaman/komponen tidak memanggil `api.ts` langsung. Detail struktur & tanggung jawab file ada di masing-masing pola. Tidak ada folder `migrations/`: skema dibuat GORM AutoMigrate lewat command `migrate`.
 
-**Rute publik & internal:** publik memakai `/`, `/berita`, `/berita/:slug`, `/kegiatan` di layout publik (`pages/beranda/` + `features/beranda/`), hanya memanggil endpoint `/public/*`. Menu internal Berita memakai `/kelola/berita` (`pages/berita/` + `features/berita/`) agar tidak bentrok dengan `/berita` publik; menu internal kegiatan tetap `/absensi-kegiatan`.
+**Rute publik & internal:** publik memakai `/`, `/news`, `/news/:slug`, `/activities` di layout publik (`pages/beranda/` + `features/beranda/`), hanya memanggil endpoint `/public/*`. Menu internal Berita memakai `/manage/news` (`pages/berita/` + `features/berita/`) agar tidak bentrok dengan `/news` publik; menu internal kegiatan tetap `/activity-attendance`.
 
 ---
 
@@ -242,5 +242,6 @@ Tidak ada checklist terpisah di sini. Kesesuaian layer & pola wajib mengikuti §
 | 2026-12-28 | Akses DB hanya lewat GORM v2; migrasi GORM AutoMigrate via command `migrate` | golang-migrate/goose + file SQL; raw SQL | User ingin semua lewat ORM, lebih praktis | Tidak ada folder `migrations/`; dilarang `db.Raw`/`db.Exec`; AutoMigrate tidak rollback/drop kolom, perubahan destruktif butuh persetujuan |
 | 2026-12-28 | Validasi request BE memakai `go-playground/validator` v10 (binding Gin) + aturan bisnis di service | ozzo-validation/manual | Standar, terintegrasi binding Gin, error field konsisten | DTO memakai tag `binding`; 422 memuat `details` per field |
 | 2026-12-28 | FE: fetch wrapper `lib/api-client.ts`, React Router, TanStack Table | Axios, TanStack Router, tabel manual | Tanpa dependency HTTP tambahan; router & tabel matang | Semua request lewat `apiClient`; guard route di React Router; list/filter memakai DataTable |
-| 2026-12-28 | Landing publik `/` + halaman `/berita`, `/berita/:slug`, `/kegiatan`; endpoint `GET /api/v1/public/*` tanpa auth, rate limit, hanya konten terbit | Memakai endpoint internal / reuse Pengumuman untuk berita | Informasi publik terpusat tanpa membuka data internal; berita publik terpisah dari pengumuman internal | Modul `berita` + `tampil_di_publik` di `kegiatan`; menu internal Berita `/kelola/berita`; landing lintas asrama berlabel asrama; tanpa PII |
+| 2026-12-28 | Landing publik `/` + halaman `/news`, `/news/:slug`, `/activities`; endpoint `GET /api/v1/public/*` tanpa auth, rate limit, hanya konten terbit | Memakai endpoint internal / reuse Pengumuman untuk berita | Informasi publik terpusat tanpa membuka data internal; berita publik terpisah dari pengumuman internal | Modul `berita` + `tampil_di_publik` di `kegiatan`; menu internal Berita `/manage/news`; landing lintas asrama berlabel asrama; tanpa PII |
 | 2026-12-28 | Halaman publik memakai query key `'public'` (tanpa asramaId) dan `features/beranda/` | Mengimpor fitur internal langsung | Landing agregat lintas asrama hanya dari endpoint publik | Pengecualian aturan query key asramaId khusus endpoint `/public/*`; fitur internal tetap per asrama |
+| 2026-12-29 | Rute frontend & path menu memakai bahasa Inggris (`/news`, `/activities`, `/manage/news`, `/registrations`, `/residents`, `/rooms`, `/inventory`, `/guest-book`, `/organization`, `/finance/*`, `/announcements`, `/activity-attendance`, `/complaints`, `/violations`, `/area-bookings`, `/reports`, `/settings/*`, `/profile`); endpoint API publik/internal tetap | Path Indonesia | Konsistensi URL aplikasi dan menu seed backend | Route publik/auth/internal dan seed menu mengikuti path Inggris; API tidak berubah |

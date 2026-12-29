@@ -26,13 +26,13 @@ const berita = {
   cover_url: null,
 }
 
-function renderPage(initialEntry = '/berita') {
+function renderPage(initialEntry = '/news') {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter initialEntries={[initialEntry]}>
         <Routes>
-          <Route path="/berita" element={<BeritaPublikPage />} />
+          <Route path="/news" element={<BeritaPublikPage />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -95,13 +95,13 @@ describe('BeritaPublikPage', () => {
     )
     expect(screen.getByRole('link', { name: 'Halaman berikutnya' })).toHaveAttribute(
       'href',
-      '/berita?kategori=Kegiatan&asrama_id=a1&page=2',
+      '/news?kategori=Kegiatan&asrama_id=a1&page=2',
     )
   })
 
   it('menampilkan empty state saat filter tidak menemukan berita', async () => {
     mockFetch([], 0)
-    renderPage('/berita?kategori=TidakAda')
+    renderPage('/news?kategori=TidakAda')
 
     expect(await screen.findByText('Tidak ada berita yang cocok')).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: 'Reset filter' })[0]).toBeEnabled()

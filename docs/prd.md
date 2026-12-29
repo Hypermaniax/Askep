@@ -85,7 +85,7 @@ Warga asrama membutuhkan informasi keuangan, kamar, kegiatan, dan pengumuman yan
 | 19 | Struktur organisasi | Pengelola, warga (read-only) | Wajib | Data pengurus per asrama (jabatan, nama, periode, urutan, kontak opsional); bukan hak akses |
 | 20 | Peminjaman area | Pengelola, warga (read-only) | Wajib | Master area + jadwal peminjaman dicatat pengelola; warga lihat jadwal; jadwal bentrok memberi peringatan |
 | 21 | Berita publik | Pengelola, Super Admin (kelola); publik (baca) | Wajib | Berita per asrama (judul, slug, ringkasan, isi, kategori, cover, publish/unpublish); publik hanya baca yang terbit |
-| 22 | Landing publik & agenda | Publik (tanpa login) | Wajib | `/` dengan hero, ribbon/marquee kategori statis, berita terbaru, kegiatan mendatang; `/berita`, `/berita/:slug`, `/kegiatan`; tanpa data privat/PII |
+| 22 | Landing publik & agenda | Publik (tanpa login) | Wajib | `/` dengan hero, ribbon/marquee kategori statis, berita terbaru, kegiatan mendatang; `/news`, `/news/:slug`, `/activities`; tanpa data privat/PII |
 
 ---
 
@@ -120,7 +120,7 @@ Warga asrama membutuhkan informasi keuangan, kamar, kegiatan, dan pengumuman yan
 1. Pengelola membuat kegiatan (nama, deskripsi, tanggal, waktu, lokasi opsional, cover opsional) untuk asrama.
 2. Pengelola menandai kehadiran warga dengan status Hadir/Izin/Sakit/Alpa.
 3. Rekap kehadiran dapat dilihat dan diekspor.
-4. Pengelola dapat menyalakan `tampil_di_publik` (default nonaktif) agar kegiatan mendatang tampil di landing publik `/` dan `/kegiatan`; absensi dan data warga tidak pernah ikut tampil.
+4. Pengelola dapat menyalakan `tampil_di_publik` (default nonaktif) agar kegiatan mendatang tampil di landing publik `/` dan `/activities`; absensi dan data warga tidak pernah ikut tampil.
 
 ### Flow 5 — Pengelolaan akses (RBAC)
 
@@ -177,8 +177,8 @@ Warga asrama membutuhkan informasi keuangan, kamar, kegiatan, dan pengumuman yan
 ### Flow 13 — Landing publik, berita & agenda
 
 1. Pengunjung tanpa login membuka `/`: melihat hero, ribbon/marquee kategori (dapat dijeda), berita terbit terbaru, dan kegiatan mendatang dari semua asrama dengan label asrama.
-2. Pengunjung membuka `/berita` atau `/berita/:slug` untuk membaca berita terbit, dan `/kegiatan` untuk melihat agenda mendatang.
-3. Pengelola asrama membuat/mengubah berita di menu internal **Berita** (`/kelola/berita`), memilih cover opsional, lalu publish/unpublish. Super Admin dapat mengelola semua asrama.
+2. Pengunjung membuka `/news` atau `/news/:slug` untuk membaca berita terbit, dan `/activities` untuk melihat agenda mendatang.
+3. Pengelola asrama membuat/mengubah berita di menu internal **Berita** (`/manage/news`), memilih cover opsional, lalu publish/unpublish. Super Admin dapat mengelola semua asrama.
 4. Pengelola menyalakan `tampil_di_publik` pada kegiatan agar tampil di landing; default nonaktif.
 5. Publik hanya dapat membaca konten terbit lewat endpoint `/api/v1/public/*` (GET, tanpa login, rate limit); draft, data warga, absensi, dan PII tidak pernah dikirim.
 6. Jika pengunjung sudah login, tombol header berubah menjadi "Ke Dashboard" tanpa mengubah akses publik.
@@ -210,9 +210,9 @@ Warga asrama membutuhkan informasi keuangan, kamar, kegiatan, dan pengumuman yan
 | Pelanggaran | Pengelola mencatat; warga hanya melihat miliknya, tidak bisa mengubah |
 | Struktur organisasi | Data pengurus per asrama; tidak memberi hak akses; pengelola kelola, warga lihat |
 | Peminjaman area | Pengelola mengelola master area & jadwal peminjaman; warga hanya melihat jadwal; `jam_selesai > jam_mulai`; jadwal overlap memberi peringatan (tidak memblokir) dan tetap dapat disimpan setelah konfirmasi; status `dijadwalkan`/`selesai`/`dibatalkan` |
-| Berita | Per asrama; `slug` unik; pengelola dengan `can_manage` menu `berita` (Super Admin semua asrama); publik hanya melihat `is_published=true` dan `published_at <= sekarang`; tanpa PII/created_by di respons publik; cover lewat endpoint publik konten terbit; menu internal `/kelola/berita` |
+| Berita | Per asrama; `slug` unik; pengelola dengan `can_manage` menu `berita` (Super Admin semua asrama); publik hanya melihat `is_published=true` dan `published_at <= sekarang`; tanpa PII/created_by di respons publik; cover lewat endpoint publik konten terbit; menu internal `/manage/news` |
 | Kegiatan publik | Memakai `kegiatans` existing; `tampil_di_publik` default false (diatur pengelola); publik hanya melihat kegiatan `tampil_di_publik=true` dengan `tanggal >= hari ini` (Asia/Jakarta), tanpa data absensi/created_by |
-| Konten publik | Endpoint `/api/v1/public/*` hanya GET, tanpa login/CSRF, rate limit; landing `/`, `/berita`, `/berita/:slug`, `/kegiatan` menampilkan konten terbit dari semua asrama berlabel asrama; draft/data privat tidak boleh bocor |
+| Konten publik | Endpoint `/api/v1/public/*` hanya GET, tanpa login/CSRF, rate limit; landing `/`, `/news`, `/news/:slug`, `/activities` menampilkan konten terbit dari semua asrama berlabel asrama; draft/data privat tidak boleh bocor |
 | Audit | Read-only append-only tanpa edit/hapus; Super Admin semua asrama, role ber-`can_view` hanya asramanya; detail tanpa PII/secret; aksi sensitif tercatat (termasuk publikasi berita/kegiatan); retensi [TBD] |
 | Manajemen pengguna | Khusus Super Admin; password sementara ditampilkan sekali; reset password mencabut semua sesi user; nonaktifkan/aktifkan (bukan hapus); tidak dapat menonaktifkan Super Admin aktif terakhir |
 | Import/Export | Import/export warga & inventaris hanya dengan izin menu terkait; import bersifat all-or-nothing dan melaporkan error per baris; export mengikuti filter asrama pengguna |
@@ -229,7 +229,7 @@ Warga asrama membutuhkan informasi keuangan, kamar, kegiatan, dan pengumuman yan
 | Ketersediaan | [TBD] (target jam operasional & maintenance belum ditentukan) |
 | Privasi data | Data pribadi (NIK/dokumen, no HP) hanya untuk role berizin; tidak masuk detail Audit/log aplikasi; backup terenkripsi |
 | Aksesibilitas | WCAG 2.2 AA untuk alur utama; komponen shadcn/ui; keyboard & label form; marquee landing dapat dijeda & menghormati reduced motion |
-| Halaman publik | `/`, `/berita`, `/berita/:slug`, `/kegiatan` dapat diakses tanpa login; title/description dasar; hanya konten terbit |
+| Halaman publik | `/`, `/news`, `/news/:slug`, `/activities` dapat diakses tanpa login; title/description dasar; hanya konten terbit |
 | Skala awal | 2 asrama (putra & putri), dapat bertambah; jumlah warga awal [TBD] |
 
 ---
