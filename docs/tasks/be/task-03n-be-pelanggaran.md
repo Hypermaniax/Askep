@@ -12,27 +12,27 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Model GORM + AutoMigrate `pelanggarans`: asrama_id, user_id (warga satu asrama), jenis, tanggal, deskripsi, sanksi nullable, dicatat_oleh
-- [ ] 🤖 CRUD pelanggaran oleh pengelola per asrama: list filter warga/tanggal/jenis + pencarian + pagination; tambah/edit/hapus dengan konfirmasi (bukan dokumen final immune)
-- [ ] 🤖 Endpoint baca warga: hanya baris `user_id = user login` di asrama aktif (read-only); server menolak/mengabaikan filter warga lain
-- [ ] 🤖 Validasi server: warga harus anggota/penghuni asrama aktif; field wajib; tanggal valid
-- [ ] 🤖 Isolasi asrama: pengelola asrama A tidak melihat/mengubah pelanggaran asrama B
-- [ ] 🤖 Audit event create/update/delete pelanggaran (tanpa data pribadi berlebih di detail)
-- [ ] 🤖 Unit/integration test isolasi, akses baca warga hanya miliknya, penolakan mutasi warga
+- [x] 🤖 Model GORM + AutoMigrate `pelanggarans`: asrama_id, user_id (warga satu asrama), jenis, tanggal, deskripsi, sanksi nullable, dicatat_oleh
+- [x] 🤖 CRUD pelanggaran oleh pengelola per asrama: list filter warga/tanggal/jenis + pencarian + pagination; tambah/edit/hapus dengan konfirmasi (bukan dokumen final immune)
+- [x] 🤖 Endpoint baca warga: hanya baris `user_id = user login` di asrama aktif (read-only); server menolak/mengabaikan filter warga lain
+- [x] 🤖 Validasi server: warga harus anggota/penghuni asrama aktif; field wajib; tanggal valid
+- [x] 🤖 Isolasi asrama: pengelola asrama A tidak melihat/mengubah pelanggaran asrama B
+- [x] 🤖 Audit event create/update/delete pelanggaran (tanpa data pribadi berlebih di detail)
+- [x] 🤖 Unit/integration test isolasi, akses baca warga hanya miliknya, penolakan mutasi warga
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint CRUD `/pelanggaran` (pengelola) + filter/pagination; endpoint baca warga `GET /pelanggaran/saya` atau list dengan scope paksa user login
+- [x] 🤖 Endpoint CRUD `/pelanggaran` (pengelola) + filter/pagination; endpoint baca warga `GET /pelanggaran/saya` atau list dengan scope paksa user login
 
 ## 3. Peran & izin
 
-- [ ] 🤖 Pengelola: `can_view` + `can_manage` menu `pelanggaran` untuk semua baris asramanya; warga: `can_view` hanya miliknya, tidak pernah `can_manage`
-- [ ] 🤖 Server memaksa `user_id = dirinya` untuk warga; mutasi warga ditolak 403; Super Admin sesuai konteks
+- [x] 🤖 Pengelola: `can_view` + `can_manage` menu `pelanggaran` untuk semua baris asramanya; warga: `can_view` hanya miliknya, tidak pernah `can_manage`
+- [x] 🤖 Server memaksa `user_id = dirinya` untuk warga; mutasi warga ditolak 403; Super Admin sesuai konteks
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan izinkan warga melihat pelanggaran warga lain atau mengubah/menghapus catatan
-- [ ] 🤖 Jangan percaya filter `user_id` dari request warga
+- [x] 🤖 Jangan izinkan warga melihat pelanggaran warga lain atau mengubah/menghapus catatan
+- [x] 🤖 Jangan percaya filter `user_id` dari request warga
 
 ---
 

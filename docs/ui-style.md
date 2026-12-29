@@ -10,7 +10,7 @@
 ## 1. Sumber acuan
 
 - Mode: **kustom** — editorial/Swiss clean sebagai basis, aksen neo-brutalist, dan sentuhan retro arcade/pixel.
-- Library komponen: shadcn/ui (React + Tailwind CSS), TanStack Query, TanStack Table, React Router.
+- Library komponen: shadcn/ui (React + Tailwind CSS) dengan komponen NeoBrutalism.dev (registry shadcn, varian Base UI; token di-remap ke tema Askep), TanStack Query, TanStack Table, React Router.
 - Desain / referensi: gaya campuran halaman publik GDGoC IPB (retro arcade/pixel + neo-brutalism + editorial + ilustrasi voxel/isometric); **tidak menyalin aset, logo, font kustom, atau konten** dari referensi.
 - Batas penerapan: nuansa arcade/neo-brutalist kuat di **landing publik, login, 404, dan empty state**; area admin (sidebar, tabel, form) tetap bersih dan mudah dibaca.
 - Marquee/ribbon **hanya di landing publik**; tidak dipakai di area admin/tabel. Parameter ada di [ui-effects.md](./ui-effects.md).
@@ -46,7 +46,7 @@ Warna, radius, dan shadow menjadi token CSS variables di `frontend/src/index.css
 - Font pixel **tidak boleh** dipakai untuk body, isi tabel, label form, atau navigasi sidebar (keterbacaan).
 - Skala teks & spacing: default Tailwind; heading publik boleh besar/tebal dengan huruf kapital.
 - Pola grid halus (garis tipis `rgba(17,17,17,0.08)`, 24px) hanya boleh di hero/ilustrasi landing, bukan latar tabel.
-- Setelah token ada di kode, sumber nilai: `frontend/src/index.css` (dibuat di task-01); ilustrasi voxel/isometric berupa aset statis di `frontend/src/assets/` (tanpa library 3D/animasi).
+- Setelah token ada di kode, sumber nilai: `frontend/src/index.css` (dibuat di task-01); hero landing memakai ilustrasi low-poly 3D gedung asrama (Three.js, lazy-loaded, outline ink + palet Askep, menghormati reduced motion) dengan fallback SVG statis di `frontend/src/assets/hero-asrama.svg`; ilustrasi lain berupa aset statis.
 
 ## 3. Komponen
 
@@ -58,7 +58,7 @@ Warna, radius, dan shadow menjadi token CSS variables di `frontend/src/index.css
 - **Form:** input latar terang, border ink 2px, radius `0.25rem`, focus ring biru; label sans; error merah + teks; tombol submit disabled saat pending.
 - **Dialog/dropdown/toast:** pakai shadcn/ui; dialog/card boleh border ink + hard shadow; transisi default library.
 - **Dashboard:** kartu ringkasan ala HUD (label kecil, angka pixel, ikon); tetap mengikuti izin menu & asrama; tidak memakai dekorasi trek/checkerboard di area data.
-- **Landing publik (`/`):** header publik bersih (logo teks pixel + navigasi + tombol Masuk/Daftar), hero dengan heading pixel + ilustrasi voxel/isometric, ribbon/marquee kategori statis, section Berita terbaru & Kegiatan mendatang, CTA. Hanya konten terbit dari API publik.
+- **Landing publik (`/`):** header publik bersih (logo teks pixel + navigasi + tombol Masuk/Daftar), hero dengan heading pixel + ilustrasi low-poly 3D gedung asrama (fallback SVG statis), ribbon/marquee kategori, section Kenapa memilih asrama, Pengurus/visi/misi, Berita terbaru & Kegiatan mendatang, CTA. Hanya konten terbit dari API publik.
 - **Login/404/empty state:** latar krem, heading pixel, ilustrasi voxel/isometric; elemen trek/checkerboard/mobil piksel hanya boleh di halaman ini/landing, bukan di halaman data.
 - **Marquee/ribbon:** hanya landing; label statis (mis. `BERITA ✦ KEGIATAN ✦ PENDAFTARAN ✦ ASRAMA PUTRA ✦ ASRAMA PUTRI`), harus punya tombol pause/stop dan menghormati `prefers-reduced-motion`; teks tidak boleh menjadi satu-satunya sumber informasi.
 

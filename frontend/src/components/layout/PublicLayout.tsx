@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
+import { ButtonLink } from '@/components/ui/button-link'
 import { PixelHeading } from '@/components/ui/pixel-heading'
 import { cn } from '@/lib/utils'
 
@@ -11,15 +12,42 @@ const publicNav = [
 
 export function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b-2 border-foreground bg-card">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link to="/" className="focus-visible:outline-none">
-            <PixelHeading as="p" size="sm" className="text-xl">
-              ASKEP
-            </PixelHeading>
+    <div className="flex min-h-screen flex-col bg-background">
+      <a
+        href="#konten"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-base focus:border-2 focus:border-border focus:bg-secondary focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-shadow"
+      >
+        Lewati ke konten utama
+      </a>
+      <header className="sticky top-0 z-40 border-b-2 border-border bg-card shadow-[0_2px_0_#111111]">
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-3 sm:px-6 sm:py-4">
+          <Link
+            to="/"
+            className="group flex shrink-0 items-center gap-3 rounded-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span
+              className="grid size-9 shrink-0 grid-cols-2 grid-rows-2 gap-0.5 border-2 border-border bg-secondary p-0.5 shadow-hard-sm"
+              aria-hidden="true"
+            >
+              <span className="border border-border bg-primary" />
+              <span className="border border-border bg-card" />
+              <span className="border border-border bg-card" />
+              <span className="border border-border bg-primary" />
+            </span>
+            <span className="flex flex-col">
+              <PixelHeading as="p" size="sm" className="text-xl leading-none">
+                ASKEP
+              </PixelHeading>
+              <span className="mt-1 hidden text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:block">
+                Asrama Kepulauan Riau
+              </span>
+            </span>
           </Link>
-          <nav aria-label="Navigasi publik" className="flex items-center gap-1 sm:gap-2">
+
+          <nav
+            aria-label="Navigasi publik"
+            className="order-3 flex w-full items-center gap-1 rounded-base border-2 border-border bg-background p-1 sm:order-none sm:w-auto"
+          >
             {publicNav.map((item) => (
               <NavLink
                 key={item.to}
@@ -27,29 +55,31 @@ export function PublicLayout() {
                 end={item.end}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-[var(--radius)] border-2 border-transparent px-3 py-1.5 text-sm font-medium text-foreground transition-colors duration-150 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-                    isActive &&
-                      'border-foreground bg-primary text-primary-foreground shadow-hard-sm',
+                    'inline-flex h-8 flex-1 items-center justify-center rounded-base border-2 border-transparent px-3 text-sm font-semibold text-foreground transition-colors duration-150 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:flex-none',
+                    isActive && 'border-border bg-primary text-primary-foreground shadow-hard-sm',
                   )
                 }
               >
                 {item.label}
               </NavLink>
             ))}
-            <NavLink
-              to="/dashboard"
-              className="ml-1 rounded-[var(--radius)] border-2 border-foreground bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-hard-sm transition-[transform,box-shadow,background-color] duration-150 outline-none hover:-translate-y-0.5 hover:bg-accent hover:shadow-hard focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              Area Internal
-            </NavLink>
           </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <ButtonLink variant="neutral" size="sm" to="/masuk">
+              Masuk
+            </ButtonLink>
+            <ButtonLink size="sm" to="/daftar">
+              Daftar
+            </ButtonLink>
+          </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <main id="konten" className="w-full flex-1 px-4 py-8 sm:px-6 sm:py-12">
         <Outlet />
       </main>
-      <footer className="border-t-2 border-foreground bg-card">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 py-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <footer className="border-t-2 border-border bg-card">
+        <div className="flex w-full flex-col gap-1 px-4 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>Askep — Manajemen Asrama Kepulauan Riau</p>
           <p>Portal informasi dan manajemen asrama.</p>
         </div>

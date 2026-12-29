@@ -12,30 +12,30 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Laporan penghuni: daftar warga/penghuni per asrama + kamar + status (filter periode/status)
-- [ ] 🤖 Laporan keuangan: rekap tagihan & pembayaran per periode (total tagihan, terbayar, belum lunas, status verifikasi)
-- [ ] 🤖 Laporan inventaris: per kamar/fasilitas umum + kondisi + jumlah
-- [ ] 🤖 Laporan absensi kegiatan: rekap per kegiatan (jumlah per status) & daftar hadir
-- [ ] 🤖 Laporan tamu: daftar tamu per rentang tanggal
-- [ ] 🤖 Ekspor `.xlsx` (excelize), `.csv`, `.pdf` (library PDF Go — verifikasi library resmi saat mulai task); angka & total dihitung server-side
-- [ ] 🤖 Semua laporan filter `asrama_id` konteks asrama aktif; Super Admin dapat memilih asrama atau mode "Semua Asrama" (laporan lintas asrama)
-- [ ] 🤖 Audit event `laporan.export` per jenis laporan & asrama (tanpa isi data)
-- [ ] 🤖 Unit/integration test isi laporan per asrama, mode Super Admin, izin, pembatasan akses
+- [x] 🤖 Laporan penghuni: daftar warga/penghuni per asrama + kamar + status (filter periode/status)
+- [x] 🤖 Laporan keuangan: rekap tagihan & pembayaran per periode (total tagihan, terbayar, belum lunas, status verifikasi)
+- [x] 🤖 Laporan inventaris: per kamar/fasilitas umum + kondisi + jumlah
+- [x] 🤖 Laporan absensi kegiatan: rekap per kegiatan (jumlah per status) & daftar hadir
+- [x] 🤖 Laporan tamu: daftar tamu per rentang tanggal
+- [x] 🤖 Ekspor `.xlsx` (excelize), `.csv`, `.pdf` (library PDF Go — verifikasi library resmi saat mulai task); angka & total dihitung server-side
+- [x] 🤖 Semua laporan filter `asrama_id` konteks asrama aktif; Super Admin dapat memilih asrama atau mode "Semua Asrama" (laporan lintas asrama)
+- [x] 🤖 Audit event `laporan.export` per jenis laporan & asrama (tanpa isi data)
+- [x] 🤖 Unit/integration test isi laporan per asrama, mode Super Admin, izin, pembatasan akses
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint `GET /laporan/{jenis}` dengan filter periode/tanggal (JSON) dan `GET /laporan/{jenis}/export?format=xlsx|csv|pdf`
-- [ ] 🤖 Unduhan on-the-fly; tidak menyimpan file permanen; tidak memuat `password_hash`/path file internal
+- [x] 🤖 Endpoint `GET /laporan/{jenis}` dengan filter periode/tanggal (JSON) dan `GET /laporan/{jenis}/export?format=xlsx|csv|pdf`
+- [x] 🤖 Unduhan on-the-fly; tidak menyimpan file permanen; tidak memuat `password_hash`/path file internal
 
 ## 3. Peran & izin
 
-- [ ] 🤖 Butuh `can_view` menu `laporan`; unduhan butuh `can_export` menu `laporan` di asrama aktif
-- [ ] 🤖 Role tanpa izin ditolak server; Super Admin dapat memilih asrama/semua asrama
+- [x] 🤖 Butuh `can_view` menu `laporan`; unduhan butuh `can_export` menu `laporan` di asrama aktif
+- [x] 🤖 Role tanpa izin ditolak server; Super Admin dapat memilih asrama/semua asrama
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan kerjakan import/export data warga & inventaris (task-03j-be)
-- [ ] 🤖 Jangan menerima `asrama_id` query mentah untuk lintas asrama pada role non-Super Admin
+- [x] 🤖 Jangan kerjakan import/export data warga & inventaris (task-03j-be)
+- [x] 🤖 Jangan menerima `asrama_id` query mentah untuk lintas asrama pada role non-Super Admin
 
 ---
 

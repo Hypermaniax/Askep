@@ -139,7 +139,7 @@ Centang yang masuk wave 1. Sisanya tulis "nanti".
 
 | Layer | Teknologi |
 |-------|-----------|
-| Antarmuka pengguna | React + Vite + TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form + Zod, React Router, TanStack Table, fetch wrapper di `lib/api-client.ts` |
+| Antarmuka pengguna | React + Vite + TypeScript, Tailwind CSS, shadcn/ui, TanStack Query, React Hook Form + Zod, React Router, TanStack Table, fetch wrapper di `lib/api-client.ts`, Three.js (hero landing 3D, lazy-loaded; disetujui user 2026-12-29) |
 | Logika / API | Go + Gin + GORM v2, validasi `go-playground/validator` v10, migrasi GORM AutoMigrate |
 | Database | PostgreSQL; semua akses data lewat GORM, tanpa raw SQL |
 | Penyimpanan file | Volume lokal Docker (`/data/uploads`), diakses lewat API berizin |

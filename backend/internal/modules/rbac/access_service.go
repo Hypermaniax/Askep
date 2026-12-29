@@ -74,6 +74,9 @@ func (s *AccessService) CheckPermission(ctx context.Context, ac middleware.Asram
 	if menu == nil || !menu.IsActive || menu.Path == nil {
 		return false, nil
 	}
+	if menuKode == "audit" && aksi != middleware.AksiView {
+		return false, nil
+	}
 
 	if ac.AllAsrama {
 		if !ac.IsSuperAdmin || aksi == middleware.AksiManage || aksi == middleware.AksiImport {

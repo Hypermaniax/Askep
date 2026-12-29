@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { ApiError, apiRequest } from './api-client'
+import { ApiError, apiRequest, resolveApiAssetUrl } from './api-client'
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -56,5 +56,17 @@ describe('apiRequest', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })))
 
     await expect(apiRequest('/contoh', { method: 'DELETE' })).resolves.toBeUndefined()
+  })
+})
+
+describe('resolveApiAssetUrl', () => {
+  it('mengubah path cover relatif menjadi URL origin API', () => {
+    expect(resolveApiAssetUrl('/api/v1/public/berita/judul/cover')).toBe(
+      'http://localhost:8080/api/v1/public/berita/judul/cover',
+    )
+    expect(resolveApiAssetUrl('https://cdn.example.com/cover.png')).toBe(
+      'https://cdn.example.com/cover.png',
+    )
+    expect(resolveApiAssetUrl(null)).toBeNull()
   })
 })

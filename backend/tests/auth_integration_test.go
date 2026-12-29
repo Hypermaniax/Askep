@@ -21,13 +21,18 @@ import (
 	"askep/backend/internal/middleware"
 	"askep/backend/internal/modules/asrama"
 	"askep/backend/internal/modules/auth"
+	"askep/backend/internal/modules/berita"
 	"askep/backend/internal/modules/inventaris"
 	"askep/backend/internal/modules/kamar"
 	"askep/backend/internal/modules/kegiatan"
 	"askep/backend/internal/modules/keuangan"
+	"askep/backend/internal/modules/pelanggaran"
+	"askep/backend/internal/modules/peminjaman"
 	"askep/backend/internal/modules/pendaftaran"
+	"askep/backend/internal/modules/pengaduan"
 	"askep/backend/internal/modules/pengumuman"
 	"askep/backend/internal/modules/rbac"
+	"askep/backend/internal/modules/struktur"
 	"askep/backend/internal/modules/tamu"
 	"askep/backend/internal/modules/warga"
 	"askep/backend/internal/server"
@@ -106,7 +111,13 @@ func resetTestDatabase(t *testing.T, db *gorm.DB, cfg config.Config) {
 	models := []any{
 		&audit.Log{},
 		&tamu.Tamu{},
+		&pengaduan.Pengaduan{},
+		&pelanggaran.Pelanggaran{},
 		&pengumuman.Pengumuman{},
+		&berita.Berita{},
+		&peminjaman.PeminjamanArea{},
+		&peminjaman.Area{},
+		&struktur.StrukturOrganisasi{},
 		&kegiatan.AbsensiKegiatan{},
 		&kegiatan.Kegiatan{},
 		&keuangan.Pembayaran{},

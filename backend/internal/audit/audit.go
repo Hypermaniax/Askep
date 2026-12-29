@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
+	"strings"
 	"time"
 
 	"github.com/google/uuid"
@@ -86,10 +88,7 @@ func Record(ctx context.Context, db *gorm.DB, event Event) error {
 		return errors.New("audit: aksi dan entitas wajib diisi")
 	}
 
-	detail := JSONMap(event.Detail)
-	if detail == nil {
-		detail = JSONMap{}
-	}
+	detail := JSONMap(SanitizeDetail(event.Detail))
 
 	entry := Log{
 		ID:        uuid.New(),
@@ -106,4 +105,63 @@ func Record(ctx context.Context, db *gorm.DB, event Event) error {
 		return fmt.Errorf("menulis audit log: %w", err)
 	}
 	return nil
+}
+
+func SanitizeDetail(detail map[string]any) map[string]any {
+	sanitized := make(map[string]any)
+	for key, value := range detail {
+		if isSensitiveAuditKey(key) {
+			continue
+		}
+		sanitized[key] = sanitizeAuditValue(value)
+	}
+	return sanitized
+}
+
+func sanitizeAuditValue(value any) any {
+	if value == nil {
+		return nil
+	}
+	rv := reflect.ValueOf(value)
+	switch rv.Kind() {
+	case reflect.Map:
+		if rv.Type().Key().Kind() != reflect.String {
+			return value
+		}
+		sanitized := make(map[string]any, rv.Len())
+		iter := rv.MapRange()
+		for iter.Next() {
+			key := iter.Key().String()
+			if isSensitiveAuditKey(key) {
+				continue
+			}
+			sanitized[key] = sanitizeAuditValue(iter.Value().Interface())
+		}
+		return sanitized
+	case reflect.Slice, reflect.Array:
+		items := make([]any, 0, rv.Len())
+		for i := 0; i < rv.Len(); i++ {
+			items = append(items, sanitizeAuditValue(rv.Index(i).Interface()))
+		}
+		return items
+	default:
+		return value
+	}
+}
+
+func isSensitiveAuditKey(key string) bool {
+	normalized := strings.ToLower(strings.TrimSpace(key))
+	if normalized == "file" {
+		return true
+	}
+	for _, fragment := range []string{
+		"password", "token", "secret", "cookie", "authorization", "credential", "jwt",
+		"file_path", "filepath", "isi_file", "file_content", "path",
+		"email", "no_hp", "nomor_hp", "phone", "nik", "nomor_kk", "alamat",
+	} {
+		if strings.Contains(normalized, fragment) {
+			return true
+		}
+	}
+	return false
 }

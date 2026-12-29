@@ -49,6 +49,21 @@ async function readPayload(response: Response): Promise<unknown> {
   }
 }
 
+export function resolveApiAssetUrl(path: string | null | undefined): string | null {
+  if (!path) {
+    return null
+  }
+  if (/^(?:https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('blob:')) {
+    return path
+  }
+  const base = getBaseUrl()
+  if (base.startsWith('/')) {
+    return path.startsWith('/') ? path : `/${path}`
+  }
+  const origin = new URL(base).origin
+  return `${origin}${path.startsWith('/') ? path : `/${path}`}`
+}
+
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   headers.set('Accept', 'application/json')

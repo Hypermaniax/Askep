@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom'
-
-import { Button } from '@/components/ui/button'
+import { ButtonLink } from '@/components/ui/button-link'
 import { PixelHeading } from '@/components/ui/pixel-heading'
 
 export function NotFoundPage() {
@@ -10,9 +8,7 @@ export function NotFoundPage() {
         404
       </PixelHeading>
       <p className="text-muted-foreground">Halaman tidak ditemukan.</p>
-      <Button asChild>
-        <Link to="/">Kembali ke Beranda</Link>
-      </Button>
+      <ButtonLink to="/">Kembali ke Beranda</ButtonLink>
     </div>
   )
 }

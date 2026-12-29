@@ -75,9 +75,9 @@ npm run build
 ## Status
 
 - Blueprint: **Final** (ditetapkan user 2026-12-29)
-- Task aktif: **Task 03h-BE — Pengumuman & Dashboard** (implementasi selesai, menunggu audit)
-- Keputusan user (2026-12-29): seluruh task BE diselesaikan lebih dulu sebelum kembali ke FE; **Task 02-FE** ditunda sampai seluruh BE selesai
-- Task berikutnya: audit-03h-be lalu Task 03i-BE — Laporan & Ekspor
+- Task aktif: **Task 03r-FE — Beranda Publik** (implementasi selesai, menunggu audit)
+- Keputusan user (2026-12-29): seluruh task BE diselesaikan lebih dulu sebelum kembali ke FE; **Task 02-FE** ditunda sampai seluruh BE selesai. Setelah BE selesai, user meminta **Task 03r-FE** dikerjakan lebih dulu sebelum task FE lain.
+- Task berikutnya: audit-03r-fe lalu Task 02-FE — Auth, Role Dasar & Isolasi Asrama
 
 ## Aturan kontribusi
 

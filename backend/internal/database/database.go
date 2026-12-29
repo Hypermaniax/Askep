@@ -8,13 +8,18 @@ import (
 	"askep/backend/internal/config"
 	"askep/backend/internal/modules/asrama"
 	"askep/backend/internal/modules/auth"
+	"askep/backend/internal/modules/berita"
 	"askep/backend/internal/modules/inventaris"
 	"askep/backend/internal/modules/kamar"
 	"askep/backend/internal/modules/kegiatan"
 	"askep/backend/internal/modules/keuangan"
+	"askep/backend/internal/modules/pelanggaran"
+	"askep/backend/internal/modules/peminjaman"
 	"askep/backend/internal/modules/pendaftaran"
+	"askep/backend/internal/modules/pengaduan"
 	"askep/backend/internal/modules/pengumuman"
 	"askep/backend/internal/modules/rbac"
+	"askep/backend/internal/modules/struktur"
 	"askep/backend/internal/modules/tamu"
 	"askep/backend/internal/modules/warga"
 	"gorm.io/driver/postgres"
@@ -63,7 +68,13 @@ func Migrate(ctx context.Context, db *gorm.DB) error {
 		&kegiatan.Kegiatan{},
 		&kegiatan.AbsensiKegiatan{},
 		&tamu.Tamu{},
+		&pengaduan.Pengaduan{},
+		&pelanggaran.Pelanggaran{},
 		&pengumuman.Pengumuman{},
+		&berita.Berita{},
+		&peminjaman.Area{},
+		&peminjaman.PeminjamanArea{},
+		&struktur.StrukturOrganisasi{},
 		&keuangan.Tagihan{},
 		&keuangan.Pembayaran{},
 		&pendaftaran.Pendaftaran{},

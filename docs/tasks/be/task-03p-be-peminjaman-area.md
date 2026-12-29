@@ -12,29 +12,29 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Model GORM + AutoMigrate `areas` (asrama_id, nama, jenis, kapasitas nullable, catatan, is_active) & `peminjaman_areas` (area_id, asrama_id, tanggal, jam_mulai, jam_selesai, peminjam_nama, warga_id nullable, keperluan, status, catatan, created_by)
-- [ ] 🤖 CRUD master area per asrama: list filter jenis/status aktif; area dengan riwayat dinonaktifkan (bukan dihapus)
-- [ ] 🤖 CRUD peminjaman area oleh pengelola: list filter tanggal/area/status + pencarian; tambah/edit/batal/ubah status (`dijadwalkan`/`selesai`/`dibatalkan`)
-- [ ] 🤖 Validasi server: area & warga (jika diisi) satu asrama; `jam_selesai > jam_mulai`; field wajib valid
-- [ ] 🤖 Deteksi bentrok: area + tanggal sama, rentang `[jam_mulai, jam_selesai)` overlap dengan peminjaman `dijadwalkan` lain → respons mengembalikan daftar bentrok sebagai peringatan; simpan tetap diizinkan setelah konfirmasi (`confirm=true`); tidak ada unique constraint pemblokir
-- [ ] 🤖 Warga: endpoint baca jadwal read-only asrama aktif; tidak bisa membuat/mengubah
-- [ ] 🤖 Audit event create/update/cancel area & peminjaman (tanpa PII berlebih)
-- [ ] 🤖 Unit/integration test validasi jam, bentrok overlap/tidak, peringatan non-blocking, isolasi asrama, akses warga read-only
+- [x] 🤖 Model GORM + AutoMigrate `areas` (asrama_id, nama, jenis, kapasitas nullable, catatan, is_active) & `peminjaman_areas` (area_id, asrama_id, tanggal, jam_mulai, jam_selesai, peminjam_nama, warga_id nullable, keperluan, status, catatan, created_by)
+- [x] 🤖 CRUD master area per asrama: list filter jenis/status aktif; area dengan riwayat dinonaktifkan (bukan dihapus)
+- [x] 🤖 CRUD peminjaman area oleh pengelola: list filter tanggal/area/status + pencarian; tambah/edit/batal/ubah status (`dijadwalkan`/`selesai`/`dibatalkan`)
+- [x] 🤖 Validasi server: area & warga (jika diisi) satu asrama; `jam_selesai > jam_mulai`; field wajib valid
+- [x] 🤖 Deteksi bentrok: area + tanggal sama, rentang `[jam_mulai, jam_selesai)` overlap dengan peminjaman `dijadwalkan` lain → respons mengembalikan daftar bentrok sebagai peringatan; simpan tetap diizinkan setelah konfirmasi (`confirm=true`); tidak ada unique constraint pemblokir
+- [x] 🤖 Warga: endpoint baca jadwal read-only asrama aktif; tidak bisa membuat/mengubah
+- [x] 🤖 Audit event create/update/cancel area & peminjaman (tanpa PII berlebih)
+- [x] 🤖 Unit/integration test validasi jam, bentrok overlap/tidak, peringatan non-blocking, isolasi asrama, akses warga read-only
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint CRUD `/area` (master), CRUD `/peminjaman-area` + filter/pagination; endpoint baca warga untuk jadwal; respons menyertakan `bentrok: []` dan butuh `confirm` untuk simpan saat bentrok
+- [x] 🤖 Endpoint CRUD `/area` (master), CRUD `/peminjaman-area` + filter/pagination; endpoint baca warga untuk jadwal; respons menyertakan `bentrok: []` dan butuh `confirm` untuk simpan saat bentrok
 
 ## 3. Peran & izin
 
-- [ ] 🤖 Kelola area & peminjaman butuh `can_view` + `can_manage` menu `peminjaman_area` di asrama aktif
-- [ ] 🤖 Warga default hanya `can_view` jadwal read-only; tidak ada alur pengajuan/approval warga; pengelola asrama A tidak bisa melihat/mengubah asrama B
+- [x] 🤖 Kelola area & peminjaman butuh `can_view` + `can_manage` menu `peminjaman_area` di asrama aktif
+- [x] 🤖 Warga default hanya `can_view` jadwal read-only; tidak ada alur pengajuan/approval warga; pengelola asrama A tidak bisa melihat/mengubah asrama B
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan memblokir simpan hanya karena bentrok (harus peringatan + konfirmasi)
-- [ ] 🤖 Jangan izinkan warga membuat/mengubah peminjaman atau area
-- [ ] 🤖 Jangan menghitung bentrok hanya di klien—server tetap menghitung daftar bentrok
+- [x] 🤖 Jangan memblokir simpan hanya karena bentrok (harus peringatan + konfirmasi)
+- [x] 🤖 Jangan izinkan warga membuat/mengubah peminjaman atau area
+- [x] 🤖 Jangan menghitung bentrok hanya di klien—server tetap menghitung daftar bentrok
 
 ---
 

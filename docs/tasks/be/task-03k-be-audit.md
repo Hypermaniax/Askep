@@ -12,26 +12,26 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Pastikan seluruh modul yang sudah ada (sampai 03j) memanggil `audit.Record` untuk aksi sensitif (auth, RBAC/asrama/menu, pendaftaran, warga/kamar + pindah kamar, keuangan, inventaris, kegiatan/absensi + toggle `tampil_di_publik`, tamu, pengumuman, pengaduan, pelanggaran, struktur, area/peminjaman, pengguna, import/export, unduh laporan) — tanpa PII/secret; modul `berita` (task-03q-be) wajib memanggil audit untuk CRUD/publish/unpublish dan diverifikasi di audit-03q-be
-- [ ] 🤖 Endpoint `GET /audit-logs`: pagination + filter tanggal (dari–sampai), aktor (`user_id`), aksi, entitas, asrama; urutan terbaru; hanya baca
-- [ ] 🤖 Scope server: role dengan `can_view` menu `audit` hanya baris `asrama_id` = asrama aktif; Super Admin dapat melihat semua asrama atau filter asrama tertentu; aksi global (`asrama_id` NULL) hanya untuk Super Admin
-- [ ] 🤖 Tidak ada endpoint POST/PUT/PATCH/DELETE audit log; insert hanya via helper internal; detail disanitasi (tanpa password, token, isi file, PII sensitif)
-- [ ] 🤖 Unit/integration test isolasi asrama, filter, akses Super Admin, penolakan mutasi, audit read-only
+- [x] 🤖 Pastikan seluruh modul yang sudah ada (sampai 03j) memanggil `audit.Record` untuk aksi sensitif (auth, RBAC/asrama/menu, pendaftaran, warga/kamar + pindah kamar, keuangan, inventaris, kegiatan/absensi + toggle `tampil_di_publik`, tamu, pengumuman, pengaduan, pelanggaran, struktur, area/peminjaman, pengguna, import/export, unduh laporan) — tanpa PII/secret; modul `berita` (task-03q-be) wajib memanggil audit untuk CRUD/publish/unpublish dan diverifikasi di audit-03q-be
+- [x] 🤖 Endpoint `GET /audit-logs`: pagination + filter tanggal (dari–sampai), aktor (`user_id`), aksi, entitas, asrama; urutan terbaru; hanya baca
+- [x] 🤖 Scope server: role dengan `can_view` menu `audit` hanya baris `asrama_id` = asrama aktif; Super Admin dapat melihat semua asrama atau filter asrama tertentu; aksi global (`asrama_id` NULL) hanya untuk Super Admin
+- [x] 🤖 Tidak ada endpoint POST/PUT/PATCH/DELETE audit log; insert hanya via helper internal; detail disanitasi (tanpa password, token, isi file, PII sensitif)
+- [x] 🤖 Unit/integration test isolasi asrama, filter, akses Super Admin, penolakan mutasi, audit read-only
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint `GET /audit-logs` dengan query `from`, `to`, `user_id`, `aksi`, `entitas`, `asrama_id`, `page`, `page_size`
-- [ ] 🤖 Respons hanya data read-only (tanpa endpoint mutasi); detail JSON aman
+- [x] 🤖 Endpoint `GET /audit-logs` dengan query `from`, `to`, `user_id`, `aksi`, `entitas`, `asrama_id`, `page`, `page_size`
+- [x] 🤖 Respons hanya data read-only (tanpa endpoint mutasi); detail JSON aman
 
 ## 3. Peran & izin
 
-- [ ] 🤖 List/detail butuh `can_view` menu `audit` di asrama aktif; menu `audit` tidak dapat diberi `can_manage`/`can_import`/`can_export`
-- [ ] 🤖 Super Admin melihat semua asrama; pengelola asrama A tidak melihat baris asrama B; user tanpa izin ditolak
+- [x] 🤖 List/detail butuh `can_view` menu `audit` di asrama aktif; menu `audit` tidak dapat diberi `can_manage`/`can_import`/`can_export`
+- [x] 🤖 Super Admin melihat semua asrama; pengelola asrama A tidak melihat baris asrama B; user tanpa izin ditolak
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan sediakan endpoint update/delete audit log
-- [ ] 🤖 Jangan menyimpan/menampilkan PII atau secret di `detail`; jangan percaya filter asrama query untuk role non-Super Admin
+- [x] 🤖 Jangan sediakan endpoint update/delete audit log
+- [x] 🤖 Jangan menyimpan/menampilkan PII atau secret di `detail`; jangan percaya filter asrama query untuk role non-Super Admin
 
 ---
 

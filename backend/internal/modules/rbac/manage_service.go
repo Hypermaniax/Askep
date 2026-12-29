@@ -267,6 +267,11 @@ func (s *AccessService) GetRoleMenus(ctx context.Context, ac middleware.AsramaCo
 			continue
 		}
 		grant := byMenu[menu.ID]
+		if menu.Kode == "audit" {
+			grant.CanManage = false
+			grant.CanImport = false
+			grant.CanExport = false
+		}
 		items = append(items, RoleMenuAccessResponse{
 			MenuID: menu.ID, Kode: menu.Kode, Label: menu.Label, Path: menu.Path, Ikon: menu.Ikon,
 			Urutan: menu.Urutan, IsActive: menu.IsActive,
@@ -304,6 +309,9 @@ func (s *AccessService) ReplaceRoleMenus(ctx context.Context, ac middleware.Asra
 		seen[grant.MenuID] = struct{}{}
 		menu, ok := menuByID[grant.MenuID]
 		if !ok || menu.Path == nil || menu.Kode == "pengaturan.pengguna" {
+			return ErrInvalidMenuGrant
+		}
+		if menu.Kode == "audit" && (grant.CanManage || grant.CanImport || grant.CanExport) {
 			return ErrInvalidMenuGrant
 		}
 		grants = append(grants, RoleMenu{
@@ -601,6 +609,9 @@ func buildMeMenus(all []Menu, active map[uuid.UUID]Menu, grants map[uuid.UUID]Me
 			actions = found
 		} else {
 			actions = MenuActions{CanView: true}
+		}
+		if menu.Kode == "audit" {
+			actions = MenuActions{CanView: actions.CanView}
 		}
 		item := MeMenuItem{
 			ID: menu.ID, Kode: menu.Kode, Label: menu.Label, Path: menu.Path, Ikon: menu.Ikon,

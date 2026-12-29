@@ -12,27 +12,27 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Model GORM + AutoMigrate `pengaduans`: asrama_id, kamar_id nullable (satu asrama), judul, kategori, deskripsi, `foto_path` nullable, status (`baru`/`diproses`/`selesai`/`ditolak`), tanggapan nullable, dilaporkan_oleh, ditangani_oleh nullable
-- [ ] 🤖 CRUD pengaduan per asrama (pengelola): list filter status/kategori/kamar/tanggal + pencarian + pagination; tambah, edit, ubah status, tanggapan
-- [ ] 🤖 Foto opsional: jpg/png, maks 5 MB, MIME asli, nama disanitasi, volume privat; unduh hanya pengelola berizin asrama
-- [ ] 🤖 Validasi server: kamar satu asrama; status enum valid; kategori/deskripsi wajib
-- [ ] 🤖 Warga tidak punya akses menu/endpoint pengaduan (ditolak server)
-- [ ] 🤖 Audit event create/update/delete/ubah status pengaduan (tanpa isi file/PII)
-- [ ] 🤖 Unit/integration test validasi, isolasi asrama, akses warga ditolak, validasi upload
+- [x] 🤖 Model GORM + AutoMigrate `pengaduans`: asrama_id, kamar_id nullable (satu asrama), judul, kategori, deskripsi, `foto_path` nullable, status (`baru`/`diproses`/`selesai`/`ditolak`), tanggapan nullable, dilaporkan_oleh, ditangani_oleh nullable
+- [x] 🤖 CRUD pengaduan per asrama (pengelola): list filter status/kategori/kamar/tanggal + pencarian + pagination; tambah, edit, ubah status, tanggapan
+- [x] 🤖 Foto opsional: jpg/png, maks 5 MB, MIME asli, nama disanitasi, volume privat; unduh hanya pengelola berizin asrama
+- [x] 🤖 Validasi server: kamar satu asrama; status enum valid; kategori/deskripsi wajib
+- [x] 🤖 Warga tidak punya akses menu/endpoint pengaduan (ditolak server)
+- [x] 🤖 Audit event create/update/delete/ubah status pengaduan (tanpa isi file/PII)
+- [x] 🤖 Unit/integration test validasi, isolasi asrama, akses warga ditolak, validasi upload
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint CRUD `/pengaduan` + filter/pagination, upload/unduh foto, ubah status & tanggapan
+- [x] 🤖 Endpoint CRUD `/pengaduan` + filter/pagination, upload/unduh foto, ubah status & tanggapan
 
 ## 3. Peran & izin
 
-- [ ] 🤖 List/detail butuh `can_view` menu `pengaduan`; tambah/edit/ubah status butuh `can_manage` di asrama aktif
-- [ ] 🤖 Pengelola asrama A tidak bisa melihat/mengubah pengaduan asrama B; warga tidak punya izin menu ini; Super Admin sesuai konteks
+- [x] 🤖 List/detail butuh `can_view` menu `pengaduan`; tambah/edit/ubah status butuh `can_manage` di asrama aktif
+- [x] 🤖 Pengelola asrama A tidak bisa melihat/mengubah pengaduan asrama B; warga tidak punya izin menu ini; Super Admin sesuai konteks
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan membuka pengaduan ke warga atau file foto statis publik
-- [ ] 🤖 Jangan menyimpan PII/isi file di detail audit
+- [x] 🤖 Jangan membuka pengaduan ke warga atau file foto statis publik
+- [x] 🤖 Jangan menyimpan PII/isi file di detail audit
 
 ---
 

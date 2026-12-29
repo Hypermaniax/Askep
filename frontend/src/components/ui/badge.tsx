@@ -1,22 +1,21 @@
-import * as React from 'react'
+import { mergeProps } from '@base-ui/react/merge-props'
+import { useRender } from '@base-ui/react/use-render'
 import { cva, type VariantProps } from 'class-variance-authority'
-import { cn } from 'cn'
-import { Slot } from 'radix-ui'
+
+import { cn } from '@/lib/utils'
 
 const badgeVariants = cva(
-  'group/badge inline-flex h-6 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[var(--radius)] border border-foreground px-2 py-0.5 font-sans text-xs font-semibold whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive [&>svg]:pointer-events-none [&>svg]:size-3!',
+  'inline-flex items-center justify-center rounded-base border-2 border-border px-2.5 py-0.5 text-xs font-base w-fit whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] overflow-hidden',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/90',
-        secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/90',
+        default: 'bg-background text-foreground',
+        neutral: 'bg-secondary-background text-foreground',
+        secondary: 'bg-secondary text-secondary-foreground',
         success: 'bg-success text-white',
         warning: 'bg-warning text-warning-foreground',
         destructive: 'bg-destructive text-destructive-foreground',
-        outline: 'bg-card text-foreground [a]:hover:bg-accent [a]:hover:text-accent-foreground',
-        ghost:
-          'border-transparent bg-transparent text-foreground hover:bg-muted hover:text-muted-foreground',
-        link: 'border-transparent text-primary underline-offset-4 hover:underline',
+        outline: 'bg-card text-foreground',
       },
     },
     defaultVariants: {
@@ -27,20 +26,24 @@ const badgeVariants = cva(
 
 function Badge({
   className,
-  variant = 'default',
-  asChild = false,
+  variant,
+  render,
   ...props
-}: React.ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
-  const Comp = asChild ? Slot.Root : 'span'
-
-  return (
-    <Comp
-      data-slot="badge"
-      data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
-      {...props}
-    />
-  )
+}: useRender.ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
+  return useRender({
+    defaultTagName: 'span',
+    render,
+    props: mergeProps<'span'>(
+      {
+        className: cn(badgeVariants({ variant }), className),
+      },
+      props,
+    ),
+    state: {
+      slot: 'badge',
+      variant: variant ?? 'default',
+    },
+  })
 }
 
 export { Badge, badgeVariants }

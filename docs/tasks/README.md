@@ -35,27 +35,27 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-03f-fe](./fe/task-03f-fe-absensi-kegiatan.md) | Frontend: kegiatan & absensi | [audit-03f-fe](../audits/fe/audit-03f-fe-absensi-kegiatan.md) | Pending |
 | [task-03g-be](./be/task-03g-be-buku-tamu.md) | Backend: buku tamu | [audit-03g-be](../audits/be/audit-03g-be-buku-tamu.md) | Pass |
 | [task-03g-fe](./fe/task-03g-fe-buku-tamu.md) | Frontend: buku tamu | [audit-03g-fe](../audits/fe/audit-03g-fe-buku-tamu.md) | Pending |
-| [task-03h-be](./be/task-03h-be-pengumuman-dashboard.md) | Backend: pengumuman & dashboard | [audit-03h-be](../audits/be/audit-03h-be-pengumuman-dashboard.md) | Dikerjakan |
+| [task-03h-be](./be/task-03h-be-pengumuman-dashboard.md) | Backend: pengumuman & dashboard | [audit-03h-be](../audits/be/audit-03h-be-pengumuman-dashboard.md) | Pass |
 | [task-03h-fe](./fe/task-03h-fe-pengumuman-dashboard.md) | Frontend: pengumuman & dashboard | [audit-03h-fe](../audits/fe/audit-03h-fe-pengumuman-dashboard.md) | Pending |
-| [task-03i-be](./be/task-03i-be-laporan.md) | Backend: laporan & ekspor | [audit-03i-be](../audits/be/audit-03i-be-laporan.md) | Pending |
+| [task-03i-be](./be/task-03i-be-laporan.md) | Backend: laporan & ekspor | [audit-03i-be](../audits/be/audit-03i-be-laporan.md) | Pass |
 | [task-03i-fe](./fe/task-03i-fe-laporan.md) | Frontend: laporan & ekspor | [audit-03i-fe](../audits/fe/audit-03i-fe-laporan.md) | Pending |
-| [task-03j-be](./be/task-03j-be-import-export.md) | Backend: import/export Excel warga & inventaris | [audit-03j-be](../audits/be/audit-03j-be-import-export.md) | Pending |
+| [task-03j-be](./be/task-03j-be-import-export.md) | Backend: import/export Excel warga & inventaris | [audit-03j-be](../audits/be/audit-03j-be-import-export.md) | Pass |
 | [task-03j-fe](./fe/task-03j-fe-import-export.md) | Frontend: import/export Excel | [audit-03j-fe](../audits/fe/audit-03j-fe-import-export.md) | Pending |
-| [task-03k-be](./be/task-03k-be-audit.md) | Backend: audit | [audit-03k-be](../audits/be/audit-03k-be-audit.md) | Pending |
+| [task-03k-be](./be/task-03k-be-audit.md) | Backend: audit | [audit-03k-be](../audits/be/audit-03k-be-audit.md) | Pass |
 | [task-03k-fe](./fe/task-03k-fe-audit.md) | Frontend: audit | [audit-03k-fe](../audits/fe/audit-03k-fe-audit.md) | Pending |
-| [task-03l-be](./be/task-03l-be-manajemen-pengguna.md) | Backend: manajemen pengguna | [audit-03l-be](../audits/be/audit-03l-be-manajemen-pengguna.md) | Pending |
+| [task-03l-be](./be/task-03l-be-manajemen-pengguna.md) | Backend: manajemen pengguna | [audit-03l-be](../audits/be/audit-03l-be-manajemen-pengguna.md) | Pass |
 | [task-03l-fe](./fe/task-03l-fe-manajemen-pengguna.md) | Frontend: manajemen pengguna | [audit-03l-fe](../audits/fe/audit-03l-fe-manajemen-pengguna.md) | Pending |
-| [task-03m-be](./be/task-03m-be-pengaduan-kerusakan.md) | Backend: pengaduan & kerusakan | [audit-03m-be](../audits/be/audit-03m-be-pengaduan-kerusakan.md) | Pending |
+| [task-03m-be](./be/task-03m-be-pengaduan-kerusakan.md) | Backend: pengaduan & kerusakan | [audit-03m-be](../audits/be/audit-03m-be-pengaduan-kerusakan.md) | Pass |
 | [task-03m-fe](./fe/task-03m-fe-pengaduan-kerusakan.md) | Frontend: pengaduan & kerusakan | [audit-03m-fe](../audits/fe/audit-03m-fe-pengaduan-kerusakan.md) | Pending |
-| [task-03n-be](./be/task-03n-be-pelanggaran.md) | Backend: pelanggaran & tata tertib | [audit-03n-be](../audits/be/audit-03n-be-pelanggaran.md) | Pending |
+| [task-03n-be](./be/task-03n-be-pelanggaran.md) | Backend: pelanggaran & tata tertib | [audit-03n-be](../audits/be/audit-03n-be-pelanggaran.md) | Pass |
 | [task-03n-fe](./fe/task-03n-fe-pelanggaran.md) | Frontend: pelanggaran & tata tertib | [audit-03n-fe](../audits/fe/audit-03n-fe-pelanggaran.md) | Pending |
-| [task-03o-be](./be/task-03o-be-struktur-organisasi.md) | Backend: struktur organisasi | [audit-03o-be](../audits/be/audit-03o-be-struktur-organisasi.md) | Pending |
+| [task-03o-be](./be/task-03o-be-struktur-organisasi.md) | Backend: struktur organisasi | [audit-03o-be](../audits/be/audit-03o-be-struktur-organisasi.md) | Pass |
 | [task-03o-fe](./fe/task-03o-fe-struktur-organisasi.md) | Frontend: struktur organisasi | [audit-03o-fe](../audits/fe/audit-03o-fe-struktur-organisasi.md) | Pending |
-| [task-03p-be](./be/task-03p-be-peminjaman-area.md) | Backend: peminjaman area | [audit-03p-be](../audits/be/audit-03p-be-peminjaman-area.md) | Pending |
+| [task-03p-be](./be/task-03p-be-peminjaman-area.md) | Backend: peminjaman area | [audit-03p-be](../audits/be/audit-03p-be-peminjaman-area.md) | Pass |
 | [task-03p-fe](./fe/task-03p-fe-peminjaman-area.md) | Frontend: peminjaman area | [audit-03p-fe](../audits/fe/audit-03p-fe-peminjaman-area.md) | Pending |
-| [task-03q-be](./be/task-03q-be-berita.md) | Backend: berita publik per asrama | [audit-03q-be](../audits/be/audit-03q-be-berita.md) | Pending |
+| [task-03q-be](./be/task-03q-be-berita.md) | Backend: berita publik per asrama | [audit-03q-be](../audits/be/audit-03q-be-berita.md) | Dikerjakan |
 | [task-03q-fe](./fe/task-03q-fe-berita.md) | Frontend: kelola berita (`/kelola/berita`) | [audit-03q-fe](../audits/fe/audit-03q-fe-berita.md) | Pending |
-| [task-03r-fe](./fe/task-03r-fe-beranda-publik.md) | Frontend: landing publik, berita & agenda | [audit-03r-fe](../audits/fe/audit-03r-fe-beranda-publik.md) | Pending |
+| [task-03r-fe](./fe/task-03r-fe-beranda-publik.md) | Frontend: landing publik, berita & agenda | [audit-03r-fe](../audits/fe/audit-03r-fe-beranda-publik.md) | Dikerjakan |
 | [task-04](./task-04-deploy.md) | Staging → production | [audit-04](../audits/audit-04.md) | Pending |
 
 Urutan: `00 → 01 → 02-be → 02-fe → 03a-be → 03a-fe → 03b-be → 03b-fe → 03c-be → 03c-fe → 03d-be → 03d-fe → 03e-be → 03e-fe → 03f-be → 03f-fe → 03g-be → 03g-fe → 03h-be → 03h-fe → 03i-be → 03i-fe → 03j-be → 03j-fe → 03k-be → 03k-fe → 03l-be → 03l-fe → 03m-be → 03m-fe → 03n-be → 03n-fe → 03o-be → 03o-fe → 03p-be → 03p-fe → 03q-be → 03q-fe → 03r-fe → 04`

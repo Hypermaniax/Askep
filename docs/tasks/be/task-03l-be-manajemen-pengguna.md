@@ -12,28 +12,28 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Endpoint daftar pengguna (pagination + filter cari nama/email, status aktif, asrama/role) — hanya Super Admin; keanggotaan read-only
-- [ ] 🤖 Buat akun baru: nama, email unik, no HP, profil dasar; password awal dibuat sistem (password sementara ditampilkan sekali, tidak plaintext, tidak di-log)
-- [ ] 🤖 Reset password: generate password sementara baru, tampilkan sekali, revoke semua sesi user, catat audit tanpa password
-- [ ] 🤖 Nonaktifkan/aktifkan akun (`users.is_active`); tidak hard-delete; tolak menonaktifkan Super Admin aktif terakhir; akun nonaktif tidak bisa login & sesi lama di-revoke
-- [ ] 🤖 Cabut semua sesi user (revoke `sessions`); menu `pengaturan.pengguna` hanya Super Admin dan tidak dapat diberikan ke role asrama
-- [ ] 🤖 Audit event `pengguna.create`, `pengguna.reset_password`, `pengguna.nonaktif`, `pengguna.aktif`, `pengguna.revoke_sessions`
-- [ ] 🤖 Unit/integration test akses non-Super Admin ditolak, email unik, reset password revoke sesi, proteksi Super Admin terakhir, user nonaktif ditolak login
+- [x] 🤖 Endpoint daftar pengguna (pagination + filter cari nama/email, status aktif, asrama/role) — hanya Super Admin; keanggotaan read-only
+- [x] 🤖 Buat akun baru: nama, email unik, no HP, profil dasar; password awal dibuat sistem (password sementara ditampilkan sekali, tidak plaintext, tidak di-log)
+- [x] 🤖 Reset password: generate password sementara baru, tampilkan sekali, revoke semua sesi user, catat audit tanpa password
+- [x] 🤖 Nonaktifkan/aktifkan akun (`users.is_active`); tidak hard-delete; tolak menonaktifkan Super Admin aktif terakhir; akun nonaktif tidak bisa login & sesi lama di-revoke
+- [x] 🤖 Cabut semua sesi user (revoke `sessions`); menu `pengaturan.pengguna` hanya Super Admin dan tidak dapat diberikan ke role asrama
+- [x] 🤖 Audit event `pengguna.create`, `pengguna.reset_password`, `pengguna.nonaktif`, `pengguna.aktif`, `pengguna.revoke_sessions`
+- [x] 🤖 Unit/integration test akses non-Super Admin ditolak, email unik, reset password revoke sesi, proteksi Super Admin terakhir, user nonaktif ditolak login
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint `GET /pengguna`, `POST /pengguna`, `POST /pengguna/{id}/reset-password`, `POST /pengguna/{id}/nonaktif`, `POST /pengguna/{id}/aktif`, `POST /pengguna/{id}/revoke-sessions`; semuanya khusus Super Admin
-- [ ] 🤖 Respons password sementara hanya dikirim sekali saat create/reset; tidak pernah tersimpan plaintext
+- [x] 🤖 Endpoint `GET /pengguna`, `POST /pengguna`, `POST /pengguna/{id}/reset-password`, `POST /pengguna/{id}/nonaktif`, `POST /pengguna/{id}/aktif`, `POST /pengguna/{id}/revoke-sessions`; semuanya khusus Super Admin
+- [x] 🤖 Respons password sementara hanya dikirim sekali saat create/reset; tidak pernah tersimpan plaintext
 
 ## 3. Peran & izin
 
-- [ ] 🤖 Hanya role global `super_admin` yang boleh mengakses endpoint/menu `pengaturan.pengguna`
-- [ ] 🤖 Pengelola asrama tidak bisa membuat/mengubah akun, reset password, atau mencabut sesi user lain; Super Admin tidak dapat menonaktifkan dirinya sendiri jika Super Admin aktif terakhir
+- [x] 🤖 Hanya role global `super_admin` yang boleh mengakses endpoint/menu `pengaturan.pengguna`
+- [x] 🤖 Pengelola asrama tidak bisa membuat/mengubah akun, reset password, atau mencabut sesi user lain; Super Admin tidak dapat menonaktifkan dirinya sendiri jika Super Admin aktif terakhir
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan hard-delete user; jangan izinkan role asrama mendapat `pengaturan.pengguna`
-- [ ] 🤖 Jangan menampilkan/menyimpan password sementara di log atau database (hanya hash); jangan biarkan sesi lama tetap aktif
+- [x] 🤖 Jangan hard-delete user; jangan izinkan role asrama mendapat `pengaturan.pengguna`
+- [x] 🤖 Jangan menampilkan/menyimpan password sementara di log atau database (hanya hash); jangan biarkan sesi lama tetap aktif
 
 ---
 

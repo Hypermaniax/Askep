@@ -12,25 +12,25 @@
 
 ## 1. Data & logika domain
 
-- [ ] 🤖 Model GORM + AutoMigrate `struktur_organisasis`: asrama_id, jabatan, nama, periode nullable, kontak nullable, urutan
-- [ ] 🤖 CRUD pengurus per asrama: list terurut (`urutan`, `jabatan`), tambah/edit/hapus dengan konfirmasi; validasi jabatan & nama wajib
-- [ ] 🤖 Tidak ada relasi ke `users`/`roles`/`role_menus`; data tidak memberi/mengubah izin apa pun
-- [ ] 🤖 Isolasi asrama: pengelola asrama A tidak bisa melihat/mengubah struktur asrama B; warga hanya melihat struktur asramanya
-- [ ] 🤖 Audit event create/update/delete struktur organisasi; unit/integration test CRUD, isolasi, akses warga read-only
+- [x] 🤖 Model GORM + AutoMigrate `struktur_organisasis`: asrama_id, jabatan, nama, periode nullable, kontak nullable, urutan
+- [x] 🤖 CRUD pengurus per asrama: list terurut (`urutan`, `jabatan`), tambah/edit/hapus dengan konfirmasi; validasi jabatan & nama wajib
+- [x] 🤖 Tidak ada relasi ke `users`/`roles`/`role_menus`; data tidak memberi/mengubah izin apa pun
+- [x] 🤖 Isolasi asrama: pengelola asrama A tidak bisa melihat/mengubah struktur asrama B; warga hanya melihat struktur asramanya
+- [x] 🤖 Audit event create/update/delete struktur organisasi; unit/integration test CRUD, isolasi, akses warga read-only
 
 ## 2. Endpoint & kontrak API
 
-- [ ] 🤖 Endpoint CRUD `/struktur-organisasi` per asrama; list publik internal asrama (warga `can_view`) terurut
+- [x] 🤖 Endpoint CRUD `/struktur-organisasi` per asrama; list publik internal asrama (warga `can_view`) terurut
 
 ## 3. Peran & izin
 
-- [ ] 🤖 List/detail butuh `can_view` menu `struktur_organisasi`; tambah/edit/hapus butuh `can_manage` di asrama aktif
-- [ ] 🤖 Warga default hanya `can_view`; tidak ada endpoint yang mengubah izin/RBAC dari data ini
+- [x] 🤖 List/detail butuh `can_view` menu `struktur_organisasi`; tambah/edit/hapus butuh `can_manage` di asrama aktif
+- [x] 🤖 Warga default hanya `can_view`; tidak ada endpoint yang mengubah izin/RBAC dari data ini
 
 ## 4. Larangan
 
-- [ ] 🤖 Jangan menghubungkan jabatan struktur ke role/akses sistem
-- [ ] 🤖 Jangan menampilkan kontak pengurus ke asrama lain atau publik
+- [x] 🤖 Jangan menghubungkan jabatan struktur ke role/akses sistem
+- [x] 🤖 Jangan menampilkan kontak pengurus ke asrama lain atau publik
 
 ---
 
