@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -38,6 +38,11 @@ type WargaManagerViewProps = {
   kamarsLoading: boolean
   kamarsError: unknown
   onRetryKamars: () => void
+  renderDataActions?: (filters: {
+    status: WargaStatus | ''
+    kamarId: string
+    q: string
+  }) => ReactNode
 }
 
 export function WargaManagerView({
@@ -45,6 +50,7 @@ export function WargaManagerView({
   kamarsLoading,
   kamarsError,
   onRetryKamars,
+  renderDataActions,
 }: WargaManagerViewProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const { activeAsrama } = useActiveAsrama()
@@ -158,7 +164,7 @@ export function WargaManagerView({
           <AlertTitle>Mode Semua Asrama</AlertTitle>
           <AlertDescription>
             Daftar menampilkan warga seluruh asrama. Pilih asrama aktif di header untuk menempatkan,
-            memindahkan, atau check-out warga.
+            memindahkan, check-out, mengimpor, atau mengekspor warga.
           </AlertDescription>
         </Alert>
       ) : !canWrite ? (
@@ -170,6 +176,8 @@ export function WargaManagerView({
           </AlertDescription>
         </Alert>
       ) : null}
+
+      {renderDataActions?.({ status, kamarId, q: qParam })}
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="flex flex-col gap-2 lg:max-w-sm lg:flex-1">

@@ -1,3 +1,4 @@
+import { ImporExportActions } from '@/features/impor/components/ImporExportActions'
 import { WargaManagerView } from '@/features/warga/components/WargaManagerView'
 import { useKamarList } from '@/features/kamar/hooks/useKamarList'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -21,6 +22,9 @@ export function DataWargaPage() {
       kamarsLoading={kamarsLoading}
       kamarsError={kamarsError}
       onRetryKamars={() => void refetchKamars()}
+      renderDataActions={({ status, kamarId, q }) => (
+        <ImporExportActions jenis="warga" menuKode="data_warga" filters={{ status, kamarId, q }} />
+      )}
     />
   )
 }

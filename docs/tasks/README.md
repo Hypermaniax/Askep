@@ -38,9 +38,9 @@ Status: `Pending` · `Dikerjakan` · `Pass` · `Fail` · `N/A (alasan)`. Status 
 | [task-03h-be](./be/task-03h-be-pengumuman-dashboard.md) | Backend: pengumuman & dashboard | [audit-03h-be](../audits/be/audit-03h-be-pengumuman-dashboard.md) | Pass |
 | [task-03h-fe](./fe/task-03h-fe-pengumuman-dashboard.md) | Frontend: pengumuman & dashboard | [audit-03h-fe](../audits/fe/audit-03h-fe-pengumuman-dashboard.md) | Pass |
 | [task-03i-be](./be/task-03i-be-laporan.md) | Backend: laporan & ekspor | [audit-03i-be](../audits/be/audit-03i-be-laporan.md) | Pass |
-| [task-03i-fe](./fe/task-03i-fe-laporan.md) | Frontend: laporan & ekspor | [audit-03i-fe](../audits/fe/audit-03i-fe-laporan.md) | Dikerjakan |
+| [task-03i-fe](./fe/task-03i-fe-laporan.md) | Frontend: laporan & ekspor | [audit-03i-fe](../audits/fe/audit-03i-fe-laporan.md) | Pass |
 | [task-03j-be](./be/task-03j-be-import-export.md) | Backend: import/export Excel warga & inventaris | [audit-03j-be](../audits/be/audit-03j-be-import-export.md) | Pass |
-| [task-03j-fe](./fe/task-03j-fe-import-export.md) | Frontend: import/export Excel | [audit-03j-fe](../audits/fe/audit-03j-fe-import-export.md) | Pending |
+| [task-03j-fe](./fe/task-03j-fe-import-export.md) | Frontend: import/export Excel | [audit-03j-fe](../audits/fe/audit-03j-fe-import-export.md) | Dikerjakan |
 | [task-03k-be](./be/task-03k-be-audit.md) | Backend: audit | [audit-03k-be](../audits/be/audit-03k-be-audit.md) | Pass |
 | [task-03k-fe](./fe/task-03k-fe-audit.md) | Frontend: audit | [audit-03k-fe](../audits/fe/audit-03k-fe-audit.md) | Pending |
 | [task-03l-be](./be/task-03l-be-manajemen-pengguna.md) | Backend: manajemen pengguna | [audit-03l-be](../audits/be/audit-03l-be-manajemen-pengguna.md) | Pass |

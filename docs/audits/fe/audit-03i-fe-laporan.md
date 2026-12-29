@@ -6,9 +6,9 @@ Setelah task: [task-03i-fe](../../tasks/fe/task-03i-fe-laporan.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI laporan & ekspor berjalan dengan data nyata dari API (pilih jenis laporan → filter periode → unduh Excel/CSV/PDF)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (role tanpa can_export tidak melihat tombol; filter kosong menampilkan state kosong; format unduhan sesuai)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI laporan & ekspor berjalan dengan data nyata dari API (pilih jenis laporan → filter periode → unduh Excel/CSV/PDF)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (role tanpa can_export tidak melihat tombol; filter kosong menampilkan state kosong; format unduhan sesuai)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -33,5 +33,5 @@ Setelah task: [task-03i-fe](../../tasks/fe/task-03i-fe-laporan.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
-- Catatan: ______
+- Pass / Fail / N/A: Pass
+- Catatan: Diverifikasi user; lanjut task berikutnya.

@@ -1,5 +1,5 @@
 import { Plus, Search } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -16,7 +16,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { usePermissions } from '@/hooks/usePermissions'
 import { describeApiError } from '@/lib/api-errors'
 
-import type { Inventaris } from '../api'
+import type { Inventaris, InventarisKondisi, InventarisLokasi } from '../api'
 import {
   KATEGORI_SUGGESTIONS,
   KONDISI_FILTER_OPTIONS,
@@ -31,7 +31,16 @@ import { InventarisTable } from './InventarisTable'
 
 const PER_PAGE = 10
 
-export function InventarisManagerView() {
+type InventarisManagerViewProps = {
+  renderDataActions?: (filters: {
+    lokasi: InventarisLokasi | ''
+    kategori: string
+    kondisi: InventarisKondisi | ''
+    q: string
+  }) => ReactNode
+}
+
+export function InventarisManagerView({ renderDataActions }: InventarisManagerViewProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const { activeAsrama, activeAsramaId } = useActiveAsrama()
   const { canManage } = usePermissions()
@@ -101,7 +110,7 @@ export function InventarisManagerView() {
       remove.reset()
       setDeleteTarget(item)
     },
-    [remove],
+    [remove, setDeleteTarget],
   )
 
   const handleConfirmDelete = useCallback(async () => {
@@ -112,7 +121,7 @@ export function InventarisManagerView() {
     } catch {
       return
     }
-  }, [deleteTarget, remove])
+  }, [deleteTarget, remove, setDeleteTarget])
 
   return (
     <div className="flex flex-col gap-6">
@@ -148,7 +157,7 @@ export function InventarisManagerView() {
           <AlertTitle>Mode Semua Asrama</AlertTitle>
           <AlertDescription>
             Daftar menampilkan inventaris seluruh asrama. Pilih asrama aktif di header untuk
-            menambah atau mengubah inventaris.
+            menambah, mengubah, mengimpor, atau mengekspor inventaris.
           </AlertDescription>
         </Alert>
       ) : !canWrite ? (
@@ -159,6 +168,8 @@ export function InventarisManagerView() {
           </AlertDescription>
         </Alert>
       ) : null}
+
+      {renderDataActions?.({ lokasi, kategori: kategoriParam, kondisi, q: qParam })}
 
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
         <div className="flex flex-col gap-2 md:min-w-60 md:flex-1">
