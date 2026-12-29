@@ -6,9 +6,9 @@ Setelah task: [task-03f-fe](../../tasks/fe/task-03f-fe-absensi-kegiatan.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI absensi kegiatan berjalan dengan data nyata dari API (pengelola buat "Yasinan" dengan lokasi/cover/toggle publik → tandai kehadiran → lihat rekap; warga melihat kehadiran sendiri)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (warga belum ditandai, ganti status, warga tidak melihat aksi tandai)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI absensi kegiatan berjalan dengan data nyata dari API (pengelola buat "Yasinan" dengan lokasi/cover/toggle publik → tandai kehadiran → lihat rekap; warga melihat kehadiran sendiri)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (warga belum ditandai, ganti status, warga tidak melihat aksi tandai)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -32,5 +32,5 @@ Setelah task: [task-03f-fe](../../tasks/fe/task-03f-fe-absensi-kegiatan.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
+- Pass / Fail / N/A: Pass
 - Catatan: ______

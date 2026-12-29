@@ -22,6 +22,7 @@ import { DataWargaPage } from '@/pages/warga/DataWargaPage'
 import { InventarisPage } from '@/pages/inventaris/InventarisPage'
 import { KegiatanPage } from '@/pages/kegiatan/KegiatanPage'
 import { KegiatanDetailPage } from '@/pages/kegiatan/KegiatanDetailPage'
+import { TamuPage } from '@/pages/tamu/TamuPage'
 import { MenuListPage } from '@/pages/rbac/MenuListPage'
 import { RoleListPage } from '@/pages/rbac/RoleListPage'
 import { RequireAuth, RequireGuest, RequirePermission } from '@/routes/guards'
@@ -101,6 +102,14 @@ export function AppRoutes() {
             element={
               <RequirePermission menuKode="data_warga">
                 <DataWargaPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="guest-book"
+            element={
+              <RequirePermission menuKode="buku_tamu">
+                <TamuPage />
               </RequirePermission>
             }
           />

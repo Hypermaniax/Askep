@@ -5,7 +5,6 @@ export type PlaceholderModule = {
 }
 
 export const placeholderModules: PlaceholderModule[] = [
-  { path: 'guest-book', menuKode: 'buku_tamu', title: 'Buku Tamu' },
   { path: 'organization', menuKode: 'struktur_organisasi', title: 'Struktur Organisasi' },
   { path: 'announcements', menuKode: 'pengumuman', title: 'Pengumuman' },
   { path: 'manage/news', menuKode: 'berita', title: 'Kelola Berita' },

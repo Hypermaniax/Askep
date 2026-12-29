@@ -25,6 +25,23 @@ export function formatTanggal(value: string | null | undefined): string {
   return dateFormatter.format(date)
 }
 
+const jakartaDateTimeFormatter = new Intl.DateTimeFormat('id-ID', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Asia/Jakarta',
+})
+
+export function formatTanggalWaktu(value: string | null | undefined): string {
+  if (!value) {
+    return ''
+  }
+  const parsed = new Date(value)
+  return Number.isNaN(parsed.getTime()) ? '' : `${jakartaDateTimeFormatter.format(parsed)} WIB`
+}
+
 export function formatPublishedAt(value: string | null | undefined): string {
   if (!value) {
     return ''
