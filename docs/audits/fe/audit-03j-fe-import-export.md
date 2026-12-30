@@ -6,9 +6,9 @@ Setelah task: [task-03j-fe](../../tasks/fe/task-03j-fe-import-export.md)
 
 ## 👤 Anda
 
-- [ ] Alur UI import/export Excel warga & inventaris berjalan dengan data nyata dari API (import file valid, import file error (tidak ada data masuk), export, coba role tanpa izin)
-- [ ] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (file salah format/ukuran, daftar error per baris panjang, tombol tidak muncul tanpa izin)
-- [ ] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
+- [x] Alur UI import/export Excel warga & inventaris berjalan dengan data nyata dari API (import file valid, import file error (tidak ada data masuk), export, coba role tanpa izin)
+- [x] Perilaku UI sesuai aturan (state, izin, error, validasi) pada kasus normal & batas (file salah format/ukuran, daftar error per baris panjang, tombol tidak muncul tanpa izin)
+- [x] Tidak ada data/aksi asrama atau pengguna lain yang tampil di UI
 
 ## 🤖 Agent
 
@@ -33,5 +33,5 @@ Setelah task: [task-03j-fe](../../tasks/fe/task-03j-fe-import-export.md)
 
 ## Hasil (diisi user)
 
-- Pass / Fail / N/A: ______
-- Catatan: ______
+- Pass / Fail / N/A: Pass
+- Catatan: Diverifikasi user; lanjut task berikutnya.

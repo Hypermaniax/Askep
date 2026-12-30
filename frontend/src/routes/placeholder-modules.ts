@@ -7,9 +7,5 @@ export type PlaceholderModule = {
 export const placeholderModules: PlaceholderModule[] = [
   { path: 'organization', menuKode: 'struktur_organisasi', title: 'Struktur Organisasi' },
   { path: 'manage/news', menuKode: 'berita', title: 'Kelola Berita' },
-  { path: 'complaints', menuKode: 'pengaduan', title: 'Pengaduan & Kerusakan' },
-  { path: 'violations', menuKode: 'pelanggaran', title: 'Pelanggaran' },
   { path: 'area-bookings', menuKode: 'peminjaman_area', title: 'Peminjaman Area' },
-  { path: 'audit', menuKode: 'audit', title: 'Audit' },
-  { path: 'settings/users', menuKode: 'pengaturan.pengguna', title: 'Manajemen Pengguna' },
 ]

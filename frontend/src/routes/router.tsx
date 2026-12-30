@@ -25,6 +25,10 @@ import { KegiatanDetailPage } from '@/pages/kegiatan/KegiatanDetailPage'
 import { TamuPage } from '@/pages/tamu/TamuPage'
 import { PengumumanPage } from '@/pages/pengumuman/PengumumanPage'
 import { LaporanPage } from '@/pages/laporan/LaporanPage'
+import { AuditPage } from '@/pages/audit/AuditPage'
+import { PenggunaPage } from '@/pages/pengguna/PenggunaPage'
+import { PengaduanPage } from '@/pages/pengaduan/PengaduanPage'
+import { PelanggaranPage } from '@/pages/pelanggaran/PelanggaranPage'
 import { MenuListPage } from '@/pages/rbac/MenuListPage'
 import { RoleListPage } from '@/pages/rbac/RoleListPage'
 import { RequireAuth, RequireGuest, RequirePermission } from '@/routes/guards'
@@ -124,10 +128,34 @@ export function AppRoutes() {
             }
           />
           <Route
+            path="complaints"
+            element={
+              <RequirePermission menuKode="pengaduan">
+                <PengaduanPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="violations"
+            element={
+              <RequirePermission menuKode="pelanggaran">
+                <PelanggaranPage />
+              </RequirePermission>
+            }
+          />
+          <Route
             path="reports"
             element={
               <RequirePermission menuKode="laporan">
                 <LaporanPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="audit"
+            element={
+              <RequirePermission menuKode="audit">
+                <AuditPage />
               </RequirePermission>
             }
           />
@@ -203,6 +231,14 @@ export function AppRoutes() {
             element={
               <RequirePermission menuKode="pengaturan.menu">
                 <MenuListPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="settings/users"
+            element={
+              <RequirePermission menuKode="pengaturan.pengguna">
+                <PenggunaPage />
               </RequirePermission>
             }
           />
